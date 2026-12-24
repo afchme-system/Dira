@@ -1,0 +1,123 @@
+{
+  "version": "5",
+  "specifiers": {
+    "npm:@electric-sql/pglite-pgvector@~0.1.3": "0.1.3_@electric-sql+pglite@0.6.3",
+    "npm:@electric-sql/pglite@0.6.3": "0.6.3",
+    "npm:@supabase/supabase-js@2.119.2": "2.119.2",
+    "npm:deno@^2.9.10": "2.9.10"
+  },
+  "npm": {
+    "@deno/darwin-arm64@2.9.10": {
+      "integrity": "sha512-5yrWbeU6xIyhSiQuq2X5+BobKlv2cey35fZ2qxf/rCCXZRz0nnriQ23OE+2odN96egMhxZmtxW9VhNq0AIEybg==",
+      "os": ["darwin"],
+      "cpu": ["arm64"]
+    },
+    "@deno/darwin-x64@2.9.10": {
+      "integrity": "sha512-bhMwyXqArSKtWkpSD7eCa2gUFF5n+4Ih1+v03PzVDNxFd+thoppZ6QwGoxHJkbYlAt1jpCI2S5VEiP1pd4/TmQ==",
+      "os": ["darwin"],
+      "cpu": ["x64"]
+    },
+    "@deno/linux-arm64-glibc@2.9.10": {
+      "integrity": "sha512-FVksZNspfenOxc2eOI8vq/ncg3mdcrh7/0MHU/rS5dCDmesVCgQJdiRoV6dVfvLAka1Qv0RYxG8ss3bLCEX1bQ==",
+      "os": ["linux"],
+      "cpu": ["arm64"]
+    },
+    "@deno/linux-x64-glibc@2.9.10": {
+      "integrity": "sha512-Tb1+MxuGrPT3T7E+tiG0C9W/hbgakzvbkJHI9xPEWlmafODo8S+3FSHxpAQcrXG67/MCpTpB2TR6Lye1xT9S/w==",
+      "os": ["linux"],
+      "cpu": ["x64"]
+    },
+    "@deno/win32-arm64@2.9.10": {
+      "integrity": "sha512-iJxWFoaezZWK6GuLse2vPPYHXX1TovyChdb33LQRMX8QXqdNcihUhF4jE5wOo5johndV8nshNezzl80H/CpOgw==",
+      "os": ["win32"],
+      "cpu": ["arm64"]
+    },
+    "@deno/win32-x64@2.9.10": {
+      "integrity": "sha512-MNLQPWNm4DgeMOUIswIfBT5oyIhQJsMvlvYR6ARQ7t6Bv9EQXLc8X9iFTJ14fP13zbeTrMntCAHm0CebMZRF9w==",
+      "os": ["win32"],
+      "cpu": ["x64"]
+    },
+    "@electric-sql/pglite-pgvector@0.1.3_@electric-sql+pglite@0.6.3": {
+      "integrity": "sha512-hxFqzgE982AEBa/WPfMKkYGam32cVGmkHU8SkDPySCKqy6EThis9haBSSCC2jMJRYMViWnLe9hiOj6kCOpa+3Q==",
+      "dependencies": [
+        "@electric-sql/pglite"
+      ]
+    },
+    "@electric-sql/pglite@0.6.3": {
+      "integrity": "sha512-iTCYXXUbH81ZxLZ2A79/pOSpVfPlP2lzxmWSCKTfvI6C6MoXuouHPl/PJwSPbvdq9YzJX+Vqp0SmsmykrUAYOQ=="
+    },
+    "@supabase/auth-js@2.119.2": {
+      "integrity": "sha512-zWi7pGT6XIMWG0Ja5Unvsv9ixwgLTq/pnWNzGVwVXlr/onraf3v4VwepCFSlxGrvNyKRmhn7O6e4CHF1TJg73Q==",
+      "dependencies": [
+        "tslib"
+      ]
+    },
+    "@supabase/functions-js@2.119.2": {
+      "integrity": "sha512-0pmNQRKahGbezgUV2m02l7j4t0Wdl7KMNNMWGCMe76beA7e1IfTPihtNssqWWw1IjqMDi0axoqLiDPzcdbPuGw==",
+      "dependencies": [
+        "tslib"
+      ]
+    },
+    "@supabase/phoenix@0.4.5": {
+      "integrity": "sha512-aAn9H9ovVyeApKy11OWOrrOGq8DV68yWeH4ud2lN9fzn4aO8Zb5GLL9m1pUg9nLqIcT+ZDfAcsZe0E/nqdv2lw=="
+    },
+    "@supabase/postgrest-js@2.119.2": {
+      "integrity": "sha512-Q5RIy5wD79jArQSID06JXqS9F+bKLcTr81Yz7hwk2qkMX4fWMru4HLvG3UvoY0FlQzjcjXqVba7+6GeaItq6UQ==",
+      "dependencies": [
+        "tslib"
+      ]
+    },
+    "@supabase/realtime-js@2.119.2": {
+      "integrity": "sha512-1xHRbZ8RgKq8Qn50uNJMnBdkuzK35GQTo1hx2+bC3QvCxbzXnFkbmq2ZyT9xSjOCuLBfD5ve3ZKxJcbWefL3ow==",
+      "dependencies": [
+        "@supabase/phoenix",
+        "tslib"
+      ]
+    },
+    "@supabase/storage-js@2.119.2": {
+      "integrity": "sha512-dbzPuYKYc3/HGz+cRXAK45zR5FWMEH6lr2Is13ZOExhOBCM3F0iO96Z9VuhlLA64vPLeSQP24O/jesWg1QY6fw==",
+      "dependencies": [
+        "iceberg-js",
+        "tslib"
+      ]
+    },
+    "@supabase/supabase-js@2.119.2": {
+      "integrity": "sha512-4HvF4G2DwdqjmwPBpz9RHnXWfdK0wSkw4yBhxe64CdeF8gdxsTF9WZuHFuNWtQnHllq71ZDyAghr4Q8nC0m/NA==",
+      "dependencies": [
+        "@supabase/auth-js",
+        "@supabase/functions-js",
+        "@supabase/postgrest-js",
+        "@supabase/realtime-js",
+        "@supabase/storage-js"
+      ]
+    },
+    "deno@2.9.10": {
+      "integrity": "sha512-veZiwFnf3Segk/wq2CossWA/u1sB836Wklh4bljjAiV4is4/7hOLs9TWw/AFmLCctGMHa6Daep8AuWb5qwJVfQ==",
+      "optionalDependencies": [
+        "@deno/darwin-arm64",
+        "@deno/darwin-x64",
+        "@deno/linux-arm64-glibc",
+        "@deno/linux-x64-glibc",
+        "@deno/win32-arm64",
+        "@deno/win32-x64"
+      ],
+      "scripts": true,
+      "bin": true
+    },
+    "iceberg-js@0.8.1": {
+      "integrity": "sha512-1dhVQZXhcHje7798IVM+xoo/1ZdVfzOMIc8/rgVSijRK38EDqOJoGula9N/8ZI5RD8QTxNQtK/Gozpr+qUqRRA=="
+    },
+    "tslib@2.8.1": {
+      "integrity": "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w=="
+    }
+  },
+  "workspace": {
+    "packageJson": {
+      "dependencies": [
+        "npm:@electric-sql/pglite-pgvector@~0.1.3",
+        "npm:@electric-sql/pglite@0.6.3",
+        "npm:deno@^2.9.10"
+      ]
+    }
+  }
+}

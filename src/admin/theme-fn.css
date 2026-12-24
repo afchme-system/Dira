@@ -1,0 +1,71 @@
+/* Future Nostalgia design: deep space, electric blue, holographic glass. Loaded after the base styles. */
+:root{color-scheme:dark;
+ --fn-space:#171B30;--fn-white:#E9EAF2;--fn-silver:#A9B4C6;--fn-holo:#B8A5E0;--fn-blue:#1748F5;--fn-orange:#FF9D60;--fn-green:#008F83;--fn-pink:#E8C5D9;
+ --bg:#0E1122;--panel:rgba(233,234,242,.055);--soft:rgba(233,234,242,.085);--line:rgba(169,180,198,.2);--ink:var(--fn-white);--mute:#A9B4C6;
+ --amber:var(--fn-blue);--amberT:var(--fn-holo);--teal:var(--fn-green);--tealT:#4FD8C8;--red:#FF8A8A;
+ --glass:blur(22px) saturate(140%);--r:16px;--mono:'JetBrains Mono',ui-monospace,monospace;--head:'Space Grotesk',Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#E9EAF2;--panel:rgba(255,255,255,.62);--soft:rgba(23,27,48,.06);--line:rgba(23,27,48,.14);--ink:#171B30;--mute:#4D5670;--amberT:#4A35B0;--tealT:#006B62;--red:#B3261E}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#E9EAF2;--panel:rgba(255,255,255,.62);--soft:rgba(23,27,48,.06);--line:rgba(23,27,48,.14);--ink:#171B30;--mute:#4D5670;--amberT:#4A35B0;--tealT:#006B62;--red:#B3261E}}
+
+/* Light and orbits behind everything */
+body{background:
+ radial-gradient(60vmax 60vmax at 92% -12%,color-mix(in srgb,var(--fn-holo) 38%,transparent),transparent 60%),
+ radial-gradient(55vmax 55vmax at -14% 42%,color-mix(in srgb,var(--fn-blue) 34%,transparent),transparent 62%),
+ radial-gradient(40vmax 40vmax at 104% 104%,color-mix(in srgb,var(--fn-orange) 20%,transparent),transparent 60%),var(--bg);
+ font-family:Inter,system-ui,sans-serif}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%23A9B4C6' stroke-opacity='.18'%3E%3Cellipse cx='640' cy='120' rx='330' ry='120' transform='rotate(-18 640 120)'/%3E%3Cellipse cx='640' cy='120' rx='230' ry='80' transform='rotate(-18 640 120)'/%3E%3Ccircle cx='120' cy='700' r='260'/%3E%3C/g%3E%3Ccircle cx='330' cy='190' r='4' fill='%23B8A5E0' fill-opacity='.6'/%3E%3Ccircle cx='380' cy='520' r='3' fill='%23FF9D60' fill-opacity='.5'/%3E%3C/svg%3E") right top/min(900px,120vw) no-repeat}
+.app,dialog,#toast{position:relative;z-index:1}
+
+/* Type: grotesk headlines, mono labels and numbers */
+h1,h2,h3,.logo{font-family:var(--head)}
+h1{font-size:38px;font-weight:600;letter-spacing:-.035em}h2{font-size:20px;letter-spacing:-.01em}
+.pipe span,.chips button,.q,.tags i,.aitag,nav b,.score,.qb b,label,.sum strong,.pipe strong,.cd span,.lsc .pr{font-family:var(--mono)}
+label{font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;font-weight:500}label>*{text-transform:none;letter-spacing:normal;font-family:Inter,system-ui,sans-serif}
+.pipe span{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+a{color:var(--amberT)}
+
+/* Glass surfaces */
+nav,.card,.lane,.qs,.lsc,.pipe button,dialog,.cal,.bc{backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
+nav{background:color-mix(in srgb,var(--bg) 55%,transparent);border-color:var(--line)}
+.logo{font-weight:700;letter-spacing:-.04em}.logo i{background:linear-gradient(135deg,var(--fn-holo),var(--fn-blue));width:10px;height:10px;box-shadow:0 0 14px var(--fn-holo)}
+nav button.on{background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}nav button.on svg{color:var(--fn-holo)}nav b{background:var(--fn-orange);color:#171B30}
+.btn{border-radius:12px;background:var(--panel);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
+.pri{background:linear-gradient(135deg,#2A5BFF,var(--fn-blue) 55%,#5B3BE0);border-color:transparent;color:#fff;box-shadow:0 6px 24px -8px color-mix(in srgb,var(--fn-blue) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+.pri:hover{filter:brightness(1.08)}
+input,select,textarea{border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+input[type=checkbox]{accent-color:var(--fn-blue)}
+:focus-visible{outline-color:var(--fn-holo)}
+.warn{color:var(--fn-orange)}:root[data-theme=light] .warn{color:#A84F10}
+
+/* Pipeline: glass tiles, holographic edge on the active one */
+.pipe{gap:8px;border-radius:0}.pipe button{border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
+.pipe .has{background:linear-gradient(140deg,color-mix(in srgb,var(--fn-holo) 55%,transparent),color-mix(in srgb,var(--fn-blue) 70%,transparent));color:#fff;border-color:transparent}.pipe .has span{color:rgba(255,255,255,.85)}
+.pipe .win{background:linear-gradient(140deg,color-mix(in srgb,var(--fn-green) 80%,transparent),color-mix(in srgb,#4FD8C8 40%,transparent));color:#fff;border-color:transparent}.pipe .win span{color:rgba(255,255,255,.85)}
+.pipe strong{font-weight:500;letter-spacing:-.04em}
+
+/* Lists, scores and chips */
+.lead:hover{background:var(--soft)}.lead{border-radius:12px}
+.score{font-weight:500;background:var(--soft);border:1px solid var(--line)}
+.score.hi{background:radial-gradient(circle at 30% 25%,#7FF0E2,var(--fn-green) 60%);color:#04201D;border:0}
+.score.mid{background:radial-gradient(circle at 30% 25%,#8FA8FF,var(--fn-blue) 62%);color:#fff;border:0}
+.chips .on{background:var(--fn-white);color:var(--fn-space)}:root[data-theme=light] .chips .on{background:var(--fn-space);color:var(--fn-white)}
+.q{border-radius:99px}.q-review{background:color-mix(in srgb,var(--fn-orange) 22%,transparent);border-color:color-mix(in srgb,var(--fn-orange) 60%,transparent)}
+.q-qualified{background:color-mix(in srgb,var(--fn-green) 28%,transparent);border-color:color-mix(in srgb,#4FD8C8 55%,transparent)}
+.qs{border-radius:var(--r);background:var(--panel)}
+.qb i{background:var(--soft)}.qb s{background:linear-gradient(90deg,var(--fn-blue),var(--fn-holo))}
+.tags .t-whatsapp{border-color:color-mix(in srgb,#4FD8C8 60%,transparent)}.tags .t-email{border-color:color-mix(in srgb,var(--fn-holo) 70%,transparent)}
+.aitag{background:color-mix(in srgb,var(--fn-holo) 24%,transparent);border:1px solid color-mix(in srgb,var(--fn-holo) 50%,transparent)}
+
+/* Cards, lanes, dialogs */
+.card{border-radius:20px;background:var(--panel)}
+.lane{background:color-mix(in srgb,var(--panel) 70%,transparent);border:1px solid var(--line);border-radius:var(--r)}.lane button,.bc{background:var(--panel)}.bc{border:1px solid var(--line);border-radius:12px}
+dialog{background:color-mix(in srgb,var(--bg) 82%,transparent);border-left:1px solid var(--line)}dialog::backdrop{background:rgba(8,10,24,.55);backdrop-filter:blur(4px)}
+.msg{border-radius:14px;background:var(--soft)}.msg.in{background:color-mix(in srgb,var(--fn-green) 22%,transparent)}
+.lsc{border-radius:var(--r);background:var(--panel)}.lsc .pr{color:#4FD8C8}
+#toast{background:var(--fn-white);color:var(--fn-space);border-radius:14px;box-shadow:0 10px 40px -10px rgba(0,0,0,.5)}
+.cg button{background:color-mix(in srgb,var(--bg) 70%,transparent)}.cg .now b{background:var(--fn-blue);color:#fff}.cg .on{box-shadow:inset 0 0 0 2px var(--fn-holo)}
+.cal{border-radius:var(--r)}
+@media (prefers-reduced-motion:no-preference){.btn,.pipe button,.lead,.chips button{transition:background-color .18s,border-color .18s,filter .18s}}
+#demo{background:linear-gradient(120deg,#2A5BFF,#5B3BE0 60%,#B8A5E0)!important;color:#fff!important}#demo .btn{background:#0E1122!important;color:#fff!important;border-color:transparent!important}
+.quiet{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}

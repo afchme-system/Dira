@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Future Nostalgia prototype</title>
+<meta name="claude:search" content="Clickable prototype of the Future Nostalgia creative studio website and its admin. Visitors browse services, work and journal pages and send a project brief; the team scores and answers enquiries, publishes content and changes settings. Pale lilac and navy, with a chequered floor and orange sun. Also: agency website demo, enquiry CRM, simple CMS.">
+<meta name="description" content="Future Nostalgia is an independent creative and commercial studio: media and marketing, graphic design, brand and imagery, physical and digital design, and finding clients and buyers for businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0}html{scroll-behavior:smooth}
+a{color:#171B30}a:hover{color:#1748F5}
+:focus-visible{outline:3px solid #1748F5;outline-offset:3px;border-radius:6px}
+header{position:sticky;top:0;z-index:20;-webkit-backdrop-filter:blur(16px)}
+.menu{display:none;width:46px;height:46px;border:0;background:none;padding:0;place-items:center;cursor:pointer}
+form input,form select,form textarea{width:100%;color:#171B30}form input[type=checkbox]{width:auto}
+.sent{display:none;margin:0;padding:14px 16px;border-radius:14px;background:#E2F1EF;color:#04403A}
+@media (max-width:1100px){
+ [style*="repeat(6, minmax(0, 1fr))"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media (max-width:900px){
+ [style*="padding: 0 48px"]{padding-left:20px!important;padding-right:20px!important}
+ [style*="48px 120px"],[style*="48px 112px"],[style*="padding: 112px 48px"],[style*="padding: 104px 48px"],[style*="padding: 120px 48px"],[style*="padding: 40px 48px"]{padding-left:20px!important;padding-right:20px!important;padding-top:72px!important;padding-bottom:72px!important}
+ footer [style*="padding: 40px 48px"]{padding-top:32px!important;padding-bottom:40px!important}
+ [style*="repeat(2, minmax(0, 1fr))"],[style*="repeat(3, minmax(0, 1fr))"]{grid-template-columns:minmax(0,1fr)!important}
+ [style*="repeat(6, minmax(0, 1fr))"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #site h1{font-size:clamp(40px,11vw,64px)!important}
+ #site h2{font-size:clamp(30px,8vw,44px)!important}
+ #site h3{font-size:clamp(22px,6vw,30px)!important}
+ #top{min-height:700px!important}
+ #top>[style*="top: 68%"]{top:74%!important}
+ #top>[style*="top: 58%"]{top:66%!important}
+ #top>[style*="top: 38%"]{top:30%!important}
+ #top>[style*="width: 980px"]{width:150vw!important;margin-left:-75vw!important;height:220px!important}
+ #top>[style*="width: 300px"]{width:200px!important;height:200px!important;margin-left:-100px!important}
+ [style*="height: 300px; background"],[style*="height: 300px; background:"]{height:200px!important}
+ [style*="height: 340px"]{height:220px!important}
+ [style*="padding: 32px 40px 40px"],[style*="padding: 28px 32px 32px"]{padding:20px 22px 24px!important}
+ #site form{padding:22px!important}
+ nav[aria-label="Main"]{display:none!important;width:100%;flex-direction:column;padding-bottom:12px}
+ nav[aria-label="Main"].open{display:flex!important}
+ nav[aria-label="Main"] a{padding:14px 4px!important;font-size:18px!important;border-top:1px solid rgba(23,27,48,.08)}
+ .menu{display:grid}
+ header .cta-top{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Demo bar and admin */
+#demobar{position:sticky;top:0;z-index:60;background:#0E1122;color:#E9EAF2;font:14px/1.4 Inter,system-ui,sans-serif}
+#demobar .in{max-width:1280px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#demobar .tag{font-weight:600;padding:4px 10px;border-radius:99px;background:#FF9D60;color:#171B30;font-size:12.5px}
+#demobar .sw{display:flex;gap:4px;padding:3px;border-radius:99px;background:rgba(233,234,242,.08)}
+#demobar .sw button{border:0;background:none;color:#C5CADB;min-height:36px;padding:0 14px;border-radius:99px;font:inherit;font-weight:500;cursor:pointer}
+#demobar .sw button[aria-pressed=true]{background:#E9EAF2;color:#171B30}
+#demobar .hint{color:#AEB4C8;font-size:13px;margin-left:auto}
+#demobar .rst{border:1px solid rgba(169,180,198,.35);background:none;color:#E9EAF2;min-height:36px;padding:0 12px;border-radius:99px;font:inherit;font-size:13px;cursor:pointer}
+#admin{display:none;min-height:100vh;background:#EEEFF5;color:#171B30;font:15px/1.5 Inter,system-ui,sans-serif}
+body.on-admin #admin{display:block}body.on-admin #site{display:none}
+.ad-top{background:#171B30;color:#E9EAF2}
+.ad-top .in{max-width:1280px;margin:0 auto;padding:0 20px;min-height:64px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ad-top .logo{font-family:Unbounded,sans-serif;font-weight:700;font-size:20px}
+.ad-top .logo small{font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#AEB4C8;margin-left:8px}
+.ad-tabs{display:flex;gap:4px;margin-left:auto}
+.ad-tabs button{border:0;background:none;color:#C5CADB;min-height:44px;padding:0 16px;border-radius:12px;font:inherit;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ad-tabs button[aria-current=page]{background:rgba(233,234,242,.12);color:#fff}
+.ad-tabs b{background:#FF9D60;color:#171B30;border-radius:99px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px}
+.ad-tabs b:empty{display:none}
+.ad-main{max-width:1280px;margin:0 auto;padding:28px 20px 64px}
+.ad-main h1{font-family:Unbounded,sans-serif;font-size:30px;letter-spacing:-.03em;margin:0}
+.ad-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.ad-head p{margin:4px 0 0;color:#4A5270}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid rgba(23,27,48,.1);border-radius:18px;padding:16px 18px}
+.stat strong{display:block;font-family:Unbounded,sans-serif;font-size:28px;letter-spacing:-.03em}
+.stat span{color:#4A5270;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid rgba(23,27,48,.15);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:#171B30}
+.chips button[aria-pressed=true]{background:#171B30;color:#fff;border-color:#171B30}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.list{background:#fff;border:1px solid rgba(23,27,48,.1);border-radius:20px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;border:0;border-bottom:1px solid rgba(23,27,48,.08);background:none;padding:14px 18px;font:inherit;color:inherit;cursor:pointer}
+.row:last-child{border-bottom:0}
+.row:hover{background:#F6F7FB}.row[aria-current=true]{background:#E9EDFF}
+.row b{font-weight:600}.row .sub{grid-column:1/-1;color:#4A5270;font-size:13.5px}
+.row .new{width:8px;height:8px;border-radius:50%;background:#1748F5;display:inline-block;margin-right:8px;vertical-align:middle}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid rgba(23,27,48,.15);white-space:nowrap;background:#fff}
+.score{font-family:Unbounded,sans-serif;font-weight:600;font-size:13px;min-width:38px;height:28px;border-radius:99px;display:inline-grid;place-items:center;padding:0 8px}
+.s-hi{background:#008F83;color:#fff}.s-mid{background:#1748F5;color:#fff}.s-lo{background:#E4E7F2;color:#171B30}
+.card{background:#fff;border:1px solid rgba(23,27,48,.1);border-radius:20px;padding:22px}
+.card h2{font-family:Unbounded,sans-serif;font-size:20px;letter-spacing:-.02em;margin:0}
+.dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 14px;margin:16px 0}
+.dl dt{color:#4A5270}.dl dd{margin:0;overflow-wrap:anywhere}
+.goal{background:#F6F7FB;border-radius:14px;padding:14px 16px;white-space:pre-wrap}
+.bars{display:grid;gap:8px;margin:10px 0 4px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.bar i{grid-column:1/-1;height:7px;border-radius:99px;background:#E4E7F2;overflow:hidden;display:block}
+.bar i s{display:block;height:100%;background:linear-gradient(90deg,#1748F5,#B8A5E0);text-decoration:none;border-radius:99px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ab{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #171B30;background:none;font:inherit;font-weight:600;cursor:pointer;color:#171B30}
+.ab.go{background:#1748F5;border-color:#1748F5;color:#fff}
+.ab.q{border-color:rgba(23,27,48,.2);font-weight:500}
+.fld{display:grid;gap:6px;font-weight:500;font-size:14.5px}
+.fld small{font-weight:400;color:#4A5270}
+.fld input,.fld select,.fld textarea{width:100%;min-height:46px;border-radius:12px;border:1.5px solid rgba(23,27,48,.18);padding:8px 12px;font:inherit;font-weight:400;background:#fff;color:#171B30;box-sizing:border-box}
+.fld textarea{min-height:110px;resize:vertical}
+.tog{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px}
+.tog input{width:22px;height:22px;accent-color:#1748F5;flex:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.sets .card{display:grid;gap:14px}
+.team{display:grid;gap:8px}
+.tm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:12px;background:#F6F7FB}
+.tm span{color:#4A5270;font-size:13.5px}
+.empty{padding:28px;text-align:center;color:#4A5270}
+.log{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:14px;color:#4A5270}
+#adToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#171B30;color:#fff;padding:12px 18px;border-radius:14px;z-index:80;font:15px Inter,sans-serif;max-width:calc(100% - 32px)}
+#adToast:empty{display:none}
+.back{display:none}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.sets,.grid2{grid-template-columns:minmax(0,1fr)}
+ .split.detail .lst{display:none!important}.split:not(.detail) #det{display:none}.back{display:inline-flex}
+ #demobar .hint{display:none}#demobar .in{flex-wrap:nowrap;gap:8px;padding:8px 12px}#demobar .sw button{padding:0 11px}#demobar .rst{margin-left:auto;padding:0 10px}.ad-tabs{margin-left:0;width:100%}.ad-top .in{padding-bottom:8px}}
+/* Added in this revision */
+:root{--demo:52px;--head:77px}
+html{scroll-padding-top:calc(var(--demo) + var(--head))}
+body.on-site header{top:var(--demo)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;z-index:99;background:#fff;color:#171B30;padding:12px 18px}.skip:focus{left:8px;top:8px}
+#site .err{color:#A11616;font-size:14px;font-weight:500}#site .err:empty{display:none}
+[aria-invalid=true]{border-color:#A11616!important}
+.hp{position:absolute;left:-9999px}
+.tile{text-decoration:none;color:#171B30;display:flex;flex-direction:column;gap:14px}
+.tile .pic,.pg .pic{position:relative;overflow:hidden;border-radius:22px;background:#E4E7F2}
+.tile .pic{aspect-ratio:4/5;width:100%}
+.pic>div{height:100%!important}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .m{font-size:14px;color:#4A5270}.tile h3{margin:4px 0 0;font-size:20px!important}.tile p{margin:6px 0 0;color:#3C4360;font-size:16px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.jr{border-top:2px solid #171B30;padding-top:18px}
+.pg{max-width:1280px;margin:0 auto;padding:48px 48px 112px}
+.pg .bk{display:inline-flex;min-height:44px;align-items:center;color:#3C4360}
+.pg h1{font-family:Unbounded,sans-serif;font-weight:700;font-size:64px;line-height:1.02;letter-spacing:-.045em;margin:20px 0;max-width:18ch;overflow-wrap:break-word;outline:0}
+.pg h2{font-family:Unbounded,sans-serif;font-weight:600;font-size:28px;line-height:1.15;letter-spacing:-.03em;margin:0 0 16px}
+.pg .lead{font-size:21px;color:#3C4360;max-width:52ch;margin:0 0 32px}
+.pg .pic{height:380px;margin:0 0 56px}.pg .pic.photo{height:auto}.pg .pic.photo img{height:auto;max-height:80vh;object-fit:contain}
+.pg .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-bottom:56px}
+.pg ul.ck{margin:0;padding:0;list-style:none}.pg ul.ck li{padding:12px 0;border-top:1px solid rgba(23,27,48,.16)}
+.pg details{border-top:1px solid rgba(23,27,48,.16);padding:4px 0}.pg summary{cursor:pointer;font-weight:600;padding:12px 0}.pg details p{margin:0 0 14px;color:#3C4360;max-width:65ch}
+.pg .txt{max-width:68ch}.pg .txt p{white-space:pre-line;margin:0 0 18px}.pg .txt h2{margin-top:36px}
+.pg .note{background:#FFE9D6;border-radius:14px;padding:14px 18px;margin:0 0 28px;max-width:68ch}
+.go2{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:#1748F5;color:#fff!important;font-weight:600;text-decoration:none}
+.tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.tools input{flex:1 1 180px}
+.tools input,.tools select{min-height:44px;border-radius:12px;border:1.5px solid rgba(23,27,48,.18);padding:0 12px;font:inherit;font-size:16px;background:#fff;color:#171B30;min-width:0}
+.warn{background:#FFE9D6;border-radius:12px;padding:10px 14px;margin:0}.bad{color:#A11616;font-weight:500;margin:0}.bad:empty{display:none}
+.ab{display:inline-flex;align-items:center;text-decoration:none}.ab[data-sure]{background:#A11616;border-color:#A11616;color:#fff}
+#demobar .rst[data-sure]{background:#FF9D60;color:#171B30}
+.p-new{background:#E9EDFF;border-color:#B9C6FF}.p-reviewed{background:#DDF3EF;border-color:#8FD3C8}.p-contacted,.p-proposal{background:#F3EEFB;border-color:#CDBFEA}.p-won{background:#00756B;border-color:#00756B;color:#fff}.p-lost,.p-draft{color:#4A5270}.p-published{background:#DDF3EF;border-color:#8FD3C8}
+.s-hi{background:#00756B}
+.ad-main h1:focus,.card h2:focus{outline:0}
+.thumb{max-width:180px;border-radius:12px;display:block}
+@media(max-width:900px){.pg{padding:28px 20px 72px}.pg h1{margin:12px 0}.pg .lead{font-size:19px}.pg .pic{height:240px;margin-bottom:40px}.cols3{grid-template-columns:minmax(0,1fr)}.pg .two{gap:36px;grid-template-columns:minmax(0,1fr)}
+ .fld input,.fld select,.fld textarea,#brief input,#brief select,#brief textarea{font-size:16px!important}
+ .ad-tabs button{padding:0 11px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div id="demobar" role="region" aria-label="Demo controls"><div class="in">
+ <span class="tag">Demo</span>
+ <div class="sw" role="group" aria-label="Show"><button type="button" data-view="site" aria-pressed="true">Website</button><button type="button" data-view="admin" aria-pressed="false">Admin <span id="dbN"></span></button></div>
+ <span class="hint">Send a brief on the website, then open Admin to handle it.</span>
+ <button type="button" class="rst" id="reset" data-ask="Clear all?">Reset</button>
+</div></div>
+
+
+<div id="site">
+<div style="background: #E9EAF2; color: #171B30; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+
+<header style="background: rgba(233,234,242,.92); color: #171B30; border-bottom: 1px solid rgba(23,27,48,.08); backdrop-filter: blur(16px)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 48px; min-height: 76px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<a href="#top" style="color: #171B30; text-decoration: none; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.03em">FN®</a>
+<button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav" style="margin-left: auto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#171B30" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M8 16h12"/></svg></button>
+<nav id="mainnav" aria-label="Main" style="margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap">
+<a href="#studio" style="color: #3C4360; text-decoration: none; padding: 10px 14px; font-size: 16px">Studio</a>
+<a href="#services" style="color: #3C4360; text-decoration: none; padding: 10px 14px; font-size: 16px">Services</a>
+<a href="#work" style="color: #3C4360; text-decoration: none; padding: 10px 14px; font-size: 16px">Work</a>
+<a href="#journal" style="color: #3C4360; text-decoration: none; padding: 10px 14px; font-size: 16px">Journal</a>
+<a href="#contact" style="color: #3C4360; text-decoration: none; padding: 10px 14px; font-size: 16px">Contact</a>
+</nav>
+<a class="cta-top" href="#contact" style="color: #FFFFFF; background: #171B30; text-decoration: none; padding: 0 22px; min-height: 46px; border-radius: 99px; display: inline-flex; align-items: center; font-weight: 600; font-size: 15px">Start a project</a>
+</div>
+</header>
+<main id="main" tabindex="-1" style="outline:0">
+<div id="page" class="pg" hidden></div>
+<div id="home">
+
+<section id="top" style="position: relative; overflow: hidden; min-height: 860px; display: flex; align-items: flex-start; justify-content: center; background: linear-gradient(180deg, #C9CCD9 0%, #D9D2DA 40%, #F0D6C8 62%, #CFC6D2 68%, #8A8CA0 100%)">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 38%; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #FFF3D6 0%, #FFC98F 40%, #FF9D60 70%, rgba(255,157,96,0) 72%); filter: blur(1px); opacity: .9"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 68%; bottom: 0; perspective: 420px; overflow: hidden">
+<div style="position: absolute; left: -60%; right: -60%; top: 0; height: 200%; transform: rotateX(62deg); transform-origin: 50% 0; background: repeating-conic-gradient(#1A1C2A 0 25%, #EDEEF3 0 50%) 0 0 / 120px 120px"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(207,198,210,1) 0%, rgba(207,198,210,0) 34%)"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 58%; width: 980px; height: 300px; margin-left: -490px; border-radius: 50%; border: 2px solid rgba(255,255,255,.65); background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.35), rgba(184,165,224,.18) 55%, rgba(23,27,48,.25) 100%); box-shadow: inset 0 -30px 60px rgba(23,27,48,.35), 0 30px 60px -20px rgba(23,27,48,.4)"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 76%; width: 520px; height: 90px; margin-left: -260px; border-radius: 50%; background: radial-gradient(ellipse, rgba(23,27,48,.55), rgba(23,27,48,0) 70%)"></div>
+<div style="position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 96px 24px 0">
+<p style="margin: 0; font-size: 18px; font-weight: 600; color: #171B30">Independent creative and commercial studio</p>
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 96px; line-height: 0.98; letter-spacing: -0.045em; color: #171B30; max-width: 13ch">The future is our medium.</h1>
+<p style="margin: 0; font-size: 26px; color: #171B30">Design. Communicate. Connect. Grow.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px"><a href="#contact" style="color: #FFFFFF; background: #1748F5; text-decoration: none; padding: 0 32px; min-height: 60px; border-radius: 99px; display: inline-flex; align-items: center; font-weight: 600; font-size: 18px">Start a project</a><a href="#services" style="color: #FFFFFF; background: #171B30; text-decoration: none; padding: 0 32px; min-height: 60px; border-radius: 99px; display: inline-flex; align-items: center; font-weight: 600; font-size: 18px">Explore services</a></div>
+</div>
+</section>
+
+<section id="services" style="max-width: 1280px; margin: 0 auto; padding: 104px 48px 120px">
+<p style="margin: 0 0 20px; font-size: 17px; color: #4A5270">01 / Our capabilities</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; align-items: end; margin-bottom: 48px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 54px; line-height: 1.04; letter-spacing: -0.04em">Ideas into identity. Identity into opportunity.</h2>
+<p style="margin: 0; font-size: 19px; color: #3C4360; max-width: 46ch" id="svcCount">Five services that work alone or together, with one goal: new customers for your business.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+
+<a data-svc-tile="Media and marketing" href="#service-media" style="text-decoration: none; color: #171B30; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; background: #DCDFEC">
+<div aria-hidden="true" style="position: relative; height: 300px; background: linear-gradient(160deg, #EAF1FF, #C6D6FF); overflow: hidden">
+<span style="position: absolute; left: -10%; top: 30%; width: 120%; height: 1.5px; background: rgba(23,72,245,.25); transform: rotate(-12deg)"></span>
+<span style="position: absolute; left: 30%; top: 18%; width: 260px; height: 260px; border-radius: 50%; border: 1.5px solid rgba(23,72,245,.25)"></span>
+<span style="position: absolute; left: 34%; top: 30%; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #FFFFFF, #8FA8FF 35%, #1748F5 80%)"></span>
+<span style="position: absolute; left: 56%; top: 46%; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #FFFFFF, #8FA8FF 35%, #1748F5 80%)"></span>
+<span style="position: absolute; left: 24%; top: 66%; width: 22px; height: 22px; border-radius: 50%; background: #1748F5"></span>
+<span style="position: absolute; left: 70%; top: 22%; width: 14px; height: 14px; border-radius: 50%; background: #1748F5"></span>
+</div>
+<div style="padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15">01 / Media and marketing</h3><p style="margin: 0; color: #3C4360">Campaigns, social media and content that reach the right audience.</p></div>
+</a>
+
+<a data-svc-tile="Graphic design" href="#service-graphic" style="text-decoration: none; color: #171B30; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; background: #E6DCEE">
+<div aria-hidden="true" style="position: relative; height: 300px; background: #1E2030; overflow: hidden">
+<span style="position: absolute; right: -80px; top: -120px; width: 380px; height: 380px; border-radius: 50%; background: linear-gradient(200deg, #FF9D60, #F0605A)"></span>
+<span style="position: absolute; left: 40px; top: 40px; width: 70px; height: 180px; background: linear-gradient(180deg, #FFB44A, #F2A93B)"></span>
+<span style="position: absolute; left: 90px; top: 0; width: 90px; height: 150px; background: linear-gradient(180deg, #C8452E, #2E7D78)"></span>
+<span style="position: absolute; left: 20px; top: 70px; width: 50px; height: 90px; background: radial-gradient(#1D8A4F 1.5px, transparent 2px) 0 0 / 8px 8px, #38B36A"></span>
+<span style="position: absolute; left: 180px; top: 0; width: 14px; height: 230px; background: repeating-linear-gradient(180deg, #FFFFFF 0 10px, #1E2030 10px 20px)"></span>
+<span style="position: absolute; left: 200px; top: 0; width: 1px; height: 100%; background: rgba(255,255,255,.25); transform: rotate(18deg); transform-origin: 0 0"></span>
+</div>
+<div style="padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15">02 / Graphic design</h3><p style="margin: 0; color: #3C4360">Typography, publications, packaging and visual systems.</p></div>
+</a>
+
+<a data-svc-tile="Brand and imagery" href="#service-brand" style="text-decoration: none; color: #171B30; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; background: #E8E3DA">
+<div aria-hidden="true" style="position: relative; height: 300px; background: radial-gradient(ellipse at 50% 100%, #3A3550, #15141E 70%); overflow: hidden">
+<span style="position: absolute; left: 50%; top: 40px; margin-left: -70px; width: 0; height: 0; border-left: 70px solid transparent; border-right: 70px solid transparent; border-bottom: 190px solid #C9CFDD; opacity: .9"></span>
+<span style="position: absolute; left: 50%; top: 110px; margin-left: -22px; width: 0; height: 0; border-left: 22px solid transparent; border-right: 22px solid transparent; border-bottom: 60px solid #15141E"></span>
+<span style="position: absolute; left: 70px; top: 170px; width: 40px; height: 90px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, #6B4FA0, #2A2140)"></span>
+<span style="position: absolute; right: 70px; top: 200px; width: 120px; height: 44px; border-radius: 50%; background: linear-gradient(180deg, #E8D9A8, #A08D55)"></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.06))"></span>
+</div>
+<div style="padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15">03 / Brand and imagery</h3><p style="margin: 0; color: #3C4360">Identities, art direction, photography and film.</p></div>
+</a>
+
+<a data-svc-tile="Physical and digital" href="#service-physical" style="text-decoration: none; color: #171B30; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; background: #DCE7E5">
+<div aria-hidden="true" style="position: relative; height: 300px; background: radial-gradient(ellipse at 40% 40%, #3B3D4A, #101116 75%); overflow: hidden">
+<span style="position: absolute; left: 50%; top: 60px; margin-left: -90px; width: 180px; height: 170px; border-radius: 90px 90px 12px 12px; background: linear-gradient(150deg, rgba(255,255,255,.28), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.35)"></span>
+<span style="position: absolute; left: 50%; top: 130px; margin-left: -50px; width: 100px; height: 26px; border-radius: 50%; background: linear-gradient(90deg, #7FE3D6, #B8A5E0, #E8C5D9); box-shadow: 0 0 30px rgba(184,165,224,.8)"></span>
+<span style="position: absolute; left: 50%; top: 228px; margin-left: -110px; width: 220px; height: 30px; border-radius: 50%; background: #1C1D24; box-shadow: 0 0 24px rgba(184,165,224,.45)"></span>
+</div>
+<div style="padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15">04 / Physical and digital</h3><p style="margin: 0; color: #3C4360">Websites, products, packaging, spaces and installations.</p></div>
+</a>
+
+<a data-svc-tile="Commercial intelligence" href="#service-commercial" style="grid-column: 1 / -1; text-decoration: none; color: #E9EAF2; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; background: #1E2238">
+<div aria-hidden="true" style="position: relative; height: 340px; background: radial-gradient(ellipse at 50% 120%, #3B1E5A, #141833 70%); overflow: hidden">
+<span style="position: absolute; left: 50%; top: 50px; margin-left: -330px; width: 660px; height: 660px; border-radius: 50%; background: radial-gradient(circle at 50% 30%, rgba(255,255,255,.08), rgba(23,27,48,0) 60%), radial-gradient(#E879F9 1px, transparent 1.6px) 0 0 / 14px 14px, radial-gradient(circle at 50% 50%, #2A3A8F, #1B1E4A); box-shadow: 0 0 80px rgba(232,121,249,.45), inset 0 0 60px rgba(127,227,214,.35)"></span>
+<span style="position: absolute; left: 50%; top: 50px; margin-left: -330px; width: 660px; height: 660px; border-radius: 50%; border: 1px solid rgba(232,121,249,.5)"></span>
+<span style="position: absolute; left: 50%; top: 120px; margin-left: -300px; width: 600px; height: 1px; background: rgba(127,227,214,.6); transform: rotate(-8deg)"></span>
+<span style="position: absolute; left: 50%; top: 200px; margin-left: -320px; width: 640px; height: 1px; background: rgba(232,121,249,.6); transform: rotate(6deg)"></span>
+</div>
+<div style="padding: 32px 40px 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: end"><div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">05 / Commercial intelligence</h3><p style="margin: 0; font-size: 19px; color: #C5CADB">Connecting businesses with clients, buyers and new markets.</p></div><p style="margin: 0; color: #C5CADB; max-width: 48ch">We research the businesses and buyers who fit what you sell, check every lead, and introduce you. You get qualified leads, not a list of names.</p></div>
+</a>
+</div>
+</section>
+
+<section id="studio" style="background: #171B30; color: #E9EAF2">
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 18px"><p style="margin: 0; font-size: 17px; color: #AEB4C8">02 / The studio</p><h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 48px; line-height: 1.04; letter-spacing: -0.04em">Creative work with a commercial goal.</h2></div>
+<div style="display: flex; flex-direction: column; gap: 18px"><p style="margin: 0; font-size: 19px; color: #C5CADB; max-width: 46ch">Most studios stop when the work is delivered. We keep going: the identity, the imagery and the media all point at new clients and buyers for your business.</p><a href="#about" style="color: #B8A5E0; font-weight: 600">About the studio</a></div>
+</div>
+</section>
+
+<section id="work" style="background: #FFFFFF; border-top: 1px solid rgba(23,27,48,.1); border-bottom: 1px solid rgba(23,27,48,.1)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 48px">
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px">
+<div><p style="margin: 0 0 12px; font-size: 17px; color: #4A5270">03 / Work</p><h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 44px; letter-spacing: -0.04em">Selected work</h2></div>
+<p style="margin: 0; color: #3C4360; max-width: 46ch">Client projects sit beside our own concept studies, and every one is labelled so you know which is which.</p>
+</div>
+<div class="cols3" id="workGrid"></div>
+</div>
+</section>
+
+<section id="approach" style="max-width: 1280px; margin: 0 auto; padding: 112px 48px">
+<p style="margin: 0 0 12px; font-size: 17px; color: #4A5270">04 / Approach</p><h2 style="margin: 0 0 40px; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 44px; letter-spacing: -0.04em">How we work</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+<li style="border-top: 2px solid #171B30; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 32px; color: #1748F5">1</span><b>Discover</b><span style="font-size: 15px; color: #3C4360">Understand the business and its audience.</span></li>
+<li style="border-top: 2px solid #171B30; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 32px; color: #1748F5">2</span><b>Define</b><span style="font-size: 15px; color: #3C4360">Agree the goals and how we measure them.</span></li>
+<li style="border-top: 2px solid #171B30; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 32px; color: #1748F5">3</span><b>Create</b><span style="font-size: 15px; color: #3C4360">Design the identity, imagery and experiences.</span></li>
+<li style="border-top: 2px solid #171B30; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 32px; color: #1748F5">4</span><b>Communicate</b><span style="font-size: 15px; color: #3C4360">Put the work in front of the right people.</span></li>
+<li style="border-top: 2px solid #171B30; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 32px; color: #1748F5">5</span><b>Connect</b><span style="font-size: 15px; color: #3C4360">Find and introduce clients and buyers.</span></li>
+<li style="border-top: 2px solid #171B30; padding-top: 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 32px; color: #1748F5">6</span><b>Grow</b><span style="font-size: 15px; color: #3C4360">Measure what worked and build on it.</span></li>
+</ol>
+</section>
+
+<section id="intelligence" style="background: #171B30; color: #E9EAF2">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 48px; line-height: 1.02; letter-spacing: -0.04em">New customers, found and checked by people.</h2>
+<p style="margin: 0; color: #C5CADB; max-width: 44ch">We agree who you want to reach, research them from public and licensed sources, and score each one on fit. Only leads a person has approved reach you, and we never send bulk unsolicited messages.</p>
+<a href="#contact" data-pick="Commercial intelligence" style="align-self: flex-start; color: #FFFFFF; background: #1748F5; text-decoration: none; padding: 0 24px; min-height: 52px; border-radius: 99px; display: inline-flex; align-items: center; font-weight: 600">Discuss growth</a>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<li style="border-radius: 20px; padding: 20px; background: rgba(233,234,242,.06); border: 1px solid rgba(169,180,198,.25)"><b style="display: block; margin-bottom: 4px">1. Define</b><span style="font-size: 15px; color: #C5CADB">Sector, place and the buyer you want.</span></li>
+<li style="border-radius: 20px; padding: 20px; background: rgba(233,234,242,.06); border: 1px solid rgba(169,180,198,.25)"><b style="display: block; margin-bottom: 4px">2. Discover</b><span style="font-size: 15px; color: #C5CADB">Research businesses that match, with the source of each.</span></li>
+<li style="border-radius: 20px; padding: 20px; background: rgba(233,234,242,.06); border: 1px solid rgba(169,180,198,.25)"><b style="display: block; margin-bottom: 4px">3. Validate</b><span style="font-size: 15px; color: #C5CADB">Remove duplicates and check every contact.</span></li>
+<li style="border-radius: 20px; padding: 20px; background: rgba(233,234,242,.06); border: 1px solid rgba(169,180,198,.25)"><b style="display: block; margin-bottom: 4px">4. Qualify</b><span style="font-size: 15px; color: #C5CADB">Score fit, need and timing, then a person reviews.</span></li>
+<li style="border-radius: 20px; padding: 20px; background: rgba(233,234,242,.06); border: 1px solid rgba(169,180,198,.25)"><b style="display: block; margin-bottom: 4px">5. Release</b><span style="font-size: 15px; color: #C5CADB">You receive the approved leads only.</span></li>
+<li style="border-radius: 20px; padding: 20px; background: rgba(233,234,242,.06); border: 1px solid rgba(169,180,198,.25)"><b style="display: block; margin-bottom: 4px">6. Engage</b><span style="font-size: 15px; color: #C5CADB">Introductions, replies and meetings, tracked to the deal.</span></li>
+</ol>
+</div>
+</section>
+
+<section id="journal" style="background: #FFFFFF; border-bottom: 1px solid rgba(23,27,48,.1)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 48px">
+<p style="margin: 0 0 12px; font-size: 17px; color: #4A5270">05 / Journal</p><h2 style="margin: 0 0 40px; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 44px; letter-spacing: -0.04em">Notes from the studio</h2>
+<div class="cols3" id="jourGrid"></div>
+</div>
+</section>
+
+<section id="contact" style="max-width: 1280px; margin: 0 auto; padding: 112px 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 60px; line-height: 0.98; letter-spacing: -0.045em">Let's create what comes next.</h2>
+<p style="margin: 0; color: #3C4360; max-width: 40ch">Tell us what you need. We reply within <span data-set="reply">2 working days</span> with next steps, and every brief gets a reference number.</p>
+<p style="margin: 0; color: #3C4360" id="mail"></p>
+</div>
+<form id="brief" novalidate style="display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 28px; background: #FFFFFF; border: 1px solid rgba(23,27,48,.12)">
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px"><legend style="font-weight: 600; margin-bottom: 10px; padding: 0">What do you need?</legend><div id="svcPick" style="display: flex; flex-wrap: wrap; gap: 8px"></div></fieldset>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Your name<input name="name" aria-describedby="err-name" maxlength="160" required autocomplete="name" style="min-height: 50px; border-radius: 14px; border: 1.5px solid rgba(23,27,48,.2); padding: 0 14px; font: inherit; font-weight: 400"><span class="err" id="err-name"></span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Company (optional)<input name="company" autocomplete="organization" style="min-height: 50px; border-radius: 14px; border: 1.5px solid rgba(23,27,48,.2); padding: 0 14px; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Email<input name="email" aria-describedby="err-email" maxlength="160" type="email" required autocomplete="email" style="min-height: 50px; border-radius: 14px; border: 1.5px solid rgba(23,27,48,.2); padding: 0 14px; font: inherit; font-weight: 400"><span class="err" id="err-email"></span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Budget (optional)<select name="budget" style="min-height: 50px; border-radius: 14px; border: 1.5px solid rgba(23,27,48,.2); padding: 0 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option value="">Choose a range</option><option>Under £5,000</option><option>£5,000 to £15,000</option><option>£15,000 to £50,000</option><option>Over £50,000</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Timing (optional)<select name="timing" style="min-height: 50px; border-radius: 14px; border: 1.5px solid rgba(23,27,48,.2); padding: 0 14px; font: inherit; font-weight: 400; background: #FFFFFF"><option value="">Choose a time</option><option>As soon as possible</option><option>In 1 to 3 months</option><option>In 3 to 6 months</option><option>Just exploring</option></select></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500">Your goal<textarea name="goal" aria-describedby="err-goal" maxlength="4000" required style="min-height: 110px; border-radius: 14px; border: 1.5px solid rgba(23,27,48,.2); padding: 12px 14px; font: inherit; font-weight: 400"></textarea><span class="err" id="err-goal"></span></label>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="fn_extra" tabindex="-1" autocomplete="off"></label></div>
+<p style="margin: 0; font-size: 14.5px; color: #4A5270">We use your details only to answer this brief. See <a href="#privacy">Privacy</a>.</p>
+<p class="sent" id="sent" role="status"></p>
+<button type="submit" style="align-self: flex-start; color: #FFFFFF; background: #1748F5; border: 0; padding: 0 26px; min-height: 52px; border-radius: 99px; font: inherit; font-weight: 600; cursor: pointer">Send brief</button>
+</form>
+</section>
+
+</div>
+</main>
+<footer style="background: #171B30; color: #C5CADB; font-size: 14.5px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 40px 48px 56px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<span><span data-set="studio">Future Nostalgia</span>. Design. Communicate. Connect. Grow.</span>
+<span style="display: flex; gap: 20px"><a href="#privacy" style="color: #E9EAF2">Privacy</a><a href="#cookies" style="color: #E9EAF2">Cookies</a><a href="#terms" style="color: #E9EAF2">Terms</a></span>
+</div>
+</footer>
+
+</div>
+</div>
+<div id="admin">
+ <div class="ad-top"><div class="in">
+  <span class="logo">FN® <small>Admin</small></span>
+  <nav class="ad-tabs" aria-label="Admin"><button type="button" data-tab="enq" aria-current="page">Enquiries <b id="newN"></b></button><button type="button" data-tab="con">Content</button><button type="button" data-tab="set">Settings</button></nav>
+ </div></div>
+ <main class="ad-main" id="adMain"></main>
+</div>
+<div id="adToast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+/* ---------- Data ---------- */
+const KEY='fn-proto-v1',$=id=>document.getElementById(id),clone=x=>JSON.parse(JSON.stringify(x));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isMail=s=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(s);
+const CI='Commercial intelligence';
+const SERVICES=[
+ {id:'service-media',name:'Media and marketing',lead:'Reach the right audiences with content and campaigns that work together.',
+  get:['Media strategy','Social content','Creative advertising','Campaign reports'],fit:'You have something worth saying and need a plan for who hears it, where and how often.',
+  faq:[['Can you work with our existing brand?','Yes. We start from your current guidelines and assets, and tell you if anything is missing.'],['How will we know it worked?','We agree the measures with you before the campaign starts, and report against those.']]},
+ {id:'service-graphic',name:'Graphic design',lead:'Turn ideas into distinctive visual communication.',
+  get:['Publications and layouts','Packaging','Typography','Printed and digital collateral'],fit:'You need a finished piece, or a set of them, that looks considered and is ready to print or publish.',
+  faq:[['Do you prepare files for print?','Yes. Tell us your printer or format in the brief so we can set the files up correctly.'],['Can we order a single piece?','Yes. A single poster or publication is a complete project.']]},
+ {id:'service-brand',name:'Brand and imagery',lead:'Build a recognisable identity and a visual world that holds together.',
+  get:['Brand guidelines','Art direction','Photography','Film and imagery'],fit:'You are starting out, changing direction, or look different everywhere people meet you.',
+  faq:[['Do we need a full rebrand?','Not always. We look at what you have first and keep what already works.'],['Who can use the imagery?','Usage rights are agreed in writing for each project before the work begins.']]},
+ {id:'service-physical',name:'Physical and digital',lead:'Create products and experiences across physical and digital spaces.',
+  get:['Product concepts','Web and interface design','3D visualisation','Prototypes'],fit:'You need something people can hold, use, visit or click through.',
+  faq:[['Do you build as well as design?','We design and prototype. The brief is where we agree who builds the final version.'],['Can we start with a concept?','Yes. A concept or prototype is a good way to test an idea before you commit to it.']]},
+ {id:'service-commercial',name:CI,hint:'finding clients and buyers',lead:'Find the buyers, clients and markets that fit what you sell.',
+  get:['Target account research','Checked lead lists with a source for each','Introductions','A pipeline you can follow'],fit:'You know what you sell and need to meet more of the businesses likely to buy it.',
+  faq:[['Do you send bulk messages for us?','No. We research and check each business, and a person approves every lead before you see it.'],['Where do the leads come from?','Public business sources and licensed data. We record where and when each detail was found.'],['Do you guarantee sales?','No. We agree what a good lead looks like, then show you why each one qualifies.']]}];
+const SVC=SERVICES.map(s=>s.name);
+const STATUS={new:'New',reviewed:'Reviewed',contacted:'Contacted',proposal:'Proposal',won:'Won',lost:'Lost'};
+const NEXT={new:['reviewed','Mark as reviewed'],reviewed:['contacted','Mark as contacted'],contacted:['proposal','Move to proposal'],proposal:['won','Mark as won'],lost:['reviewed','Reopen'],won:['proposal','Reopen']};
+const OLD={qualified:'reviewed',replied:'contacted',closed:'lost'};
+const isOpen=e=>e.status!=='won'&&e.status!=='lost';
+const day=t=>{const d=new Date(t);return isNaN(d)?'Date unknown':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const when=t=>{const d=new Date(t);return isNaN(d)?day(t):day(t)+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+const now=()=>new Date().toISOString(),ago=h=>new Date(Date.now()-h*36e5).toISOString();
+const makeDefault=()=>({v:2,
+ settings:{studio:'Future Nostalgia',email:'hello@example.com',city:'London',reply:'2 working days',services:SVC.slice(),autoReply:true,
+  replyText:'Hi {name},\n\nThanks for your brief ({ref}). We have read it and would like to set up a 30-minute call to understand your goals.\n\nWhen suits you this week?\n\n{you}\n{studio}',
+  notify:'team@example.com',priority:70,team:[{name:'You',email:'you@example.com',role:'Owner'},{name:'Studio lead',email:'lead@example.com',role:'Admin'}]},
+ enquiries:[
+  {ref:'FN-DEMO1',at:ago(3),name:'Example: Maya R.',company:'Example: Harbour Row Coffee',email:'maya@example.com',services:['Brand and imagery','Media and marketing'],budget:'£5,000 to £15,000',timing:'In 1 to 3 months',goal:'We are opening a second café in spring and need a refreshed identity and a launch campaign on Instagram.',status:'new',notes:'',owner:'',log:[]},
+  {ref:'FN-DEMO2',at:ago(27),name:'Example: Tom A.',company:'Example: Northline Fitness',email:'tom@example.com',services:[CI],budget:'£15,000 to £50,000',timing:'As soon as possible',goal:'We sell gym equipment to studios. We want introductions to boutique gyms in the UK.',status:'reviewed',notes:'Strong fit for client sourcing.',owner:'lead@example.com',log:[{at:ago(20),t:'Moved to Reviewed by You'}]},
+  {ref:'FN-DEMO3',at:ago(70),name:'Example: Lee K.',company:'',email:'lee@example.com',services:['Graphic design'],budget:'',timing:'',goal:'Poster for a gig.',status:'lost',notes:'Too small for now; sent a referral.',owner:'',log:[{at:ago(60),t:'Moved to Lost by You'}]}],
+ work:[
+  {id:'work-example-cafe-identity',title:'Example: café identity',kind:'concept',svc:'Brand and imagery',summary:'A sample entry showing how a concept study appears.',body:'Replace this with your own project: what the client or concept needed, what you made, and what changed as a result.',credits:'',img:'',alt:'',ok:false,state:'published',at:ago(90)},
+  {id:'work-example-poster-series',title:'Example: poster series',kind:'concept',svc:'Graphic design',summary:'A sample entry for a graphic design project.',body:'Replace this with your own project in Admin, under Content.',credits:'',img:'',alt:'',ok:false,state:'published',at:ago(91)},
+  {id:'work-example-display-object',title:'Example: display object',kind:'concept',svc:'Physical and digital',summary:'A sample entry for a product or experience.',body:'Replace this with your own project in Admin, under Content.',credits:'',img:'',alt:'',ok:false,state:'published',at:ago(92)}],
+ journal:[
+  {id:'journal-evolving-relationships',title:'From fixed objects to evolving relationships',summary:'Why we treat design as something that keeps changing after delivery.',body:'Functional design said form follows function. Industrial design said it follows production, digital design that it follows information, and responsive design that it follows interaction.\n\nWe are interested in what comes after: form that evolves with human needs. This is a way of thinking, not a formal history.\n\nIn practice it means designing rules as well as finished pieces. An identity becomes a system that can make new layouts. A product is planned for the changes it will go through. An interface responds to the person using it.\n\nThe purpose is not to make things look futuristic. It is to reconsider how people, information, materials, technology and the environment relate to each other.',author:'The studio',state:'published',at:ago(48)},
+  {id:'journal-what-makes-a-good-lead',title:'What makes a good lead',summary:'The five questions we ask before a business reaches your list.',body:'A long list of names is easy to produce and hard to use. We score each business out of 100 and record the reason.\n\nDoes it match the sector or the purchasing need? That carries the most weight, at 35 points. Is it in the right market? 20. Is it the right size and type of company? 20. Is there documented evidence of need or timing? 15. Do we have a relevant, verified business contact? 10.\n\nWhen we do not know something, it scores zero. A score of 70 or more goes to a person for review. It is a reason to look closer, not a certainty.',author:'The studio',state:'published',at:ago(96)}]});
+// Accept anything found in storage, including data saved by the first version, and make it safe to use
+function normalise(x){const d=makeDefault();if(!x||typeof x!=='object'||!x.settings)return d;
+ const str=(v,f='')=>typeof v==='string'?v:f,arr=v=>Array.isArray(v)?v.filter(i=>i&&typeof i==='object'):[],svcName=n=>n==='Finding clients and buyers'?CI:n;
+ const svcs=v=>Array.isArray(v)?v.map(svcName).filter(n=>SVC.includes(n)):[],o=x.settings,b=d.settings,s={};
+ for(const k of['studio','email','city','reply','replyText','notify'])s[k]=str(o[k],b[k]);
+ s.services=svcs(o.services);if(!s.services.length)s.services=SVC.slice();s.autoReply=o.autoReply!==false;s.priority=Number.isFinite(o.priority)?o.priority:70;
+ s.team=arr(o.team).map(m=>({name:str(m.name),email:str(m.email),role:str(m.role,'Member')}));if(!s.team.length)s.team=b.team;
+ const E=Array.isArray(x.enquiries)?arr(x.enquiries).map(e=>{const st=OLD[e.status]||e.status;return{ref:str(e.ref)||newRef(),at:str(e.at),name:str(e.name,'No name'),company:str(e.company),email:str(e.email),services:svcs(e.services),budget:str(e.budget),timing:str(e.timing),goal:str(e.goal),status:STATUS[st]?st:'new',notes:str(e.notes),owner:str(e.owner),reply:str(e.reply),log:arr(e.log).map(l=>({at:str(l.at),t:str(l.t)}))}}):d.enquiries;
+ const item=(p,i)=>({id:/^[\w-]+$/.test(i.id)?i.id:p+Math.random().toString(36).slice(2,9),title:str(i.title),summary:str(i.summary),body:str(i.body),state:i.state==='published'?'published':'draft',at:str(i.at)});
+ return{v:2,settings:s,enquiries:E,
+  work:Array.isArray(x.work)?arr(x.work).map(i=>({...item('work-',i),kind:i.kind==='client'?'client':'concept',svc:SVC.includes(svcName(i.svc))?svcName(i.svc):SVC[0],credits:str(i.credits),img:/^data:image\//.test(i.img)?i.img:'',alt:str(i.alt),ok:!!i.ok})):d.work,
+  journal:Array.isArray(x.journal)?arr(x.journal).map(i=>({...item('journal-',i),author:str(i.author)})):d.journal}}
+function newRef(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r;do{r='FN-';for(let i=0;i<6;i++)r+=c[Math.floor(Math.random()*c.length)]}while(D?.enquiries.some(e=>e.ref===r));return r}
+const read=(st,k)=>{try{return JSON.parse(st().getItem(k)||'null')}catch{return null}};
+const write=(st,k,v)=>{try{st().setItem(k,JSON.stringify(v));return true}catch{return false}};
+const LS=()=>localStorage,SS=()=>sessionStorage;
+let D=null;D=normalise(read(LS,KEY));
+const toast=t=>{$('adToast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('adToast').textContent='',4500)};
+let warned=false;
+const save=()=>{const ok=write(LS,KEY,D);if(!ok&&!warned){warned=true;toast('This browser is not saving changes, so they will go when you close the page.')}return ok};
+
+/* ---------- Website ---------- */
+let preview='';
+const arts={};document.querySelectorAll('[data-svc-tile]').forEach(el=>{arts[el.dataset.svcTile]=el.firstElementChild.outerHTML});
+const art=n=>(arts[n]||'').replace(/height: 3[04]0px/,'height: 100%');
+const newest=(a,b)=>String(b.at).localeCompare(String(a.at));
+const pic=w=>w.img?`<img src="${esc(w.img)}" alt="${esc(w.alt)}">`:art(w.svc);
+const kind=w=>`${w.kind==='client'?'Client project':'Concept study'} · ${esc(w.svc)}`;
+const words=['No','One','Two','Three','Four','Five'];
+function applySite(){const s=D.settings,on=n=>s.services.includes(n);
+ document.querySelectorAll('[data-set]').forEach(el=>{el.textContent=s[el.dataset.set]||''});
+ $('mail').innerHTML=(s.email?`<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`:'')+(s.email&&s.city?' · ':'')+esc(s.city);
+ let i=0,small=[];document.querySelectorAll('[data-svc-tile]').forEach(el=>{const n=el.dataset.svcTile;el.hidden=!on(n);if(!on(n))return;el.querySelector('h3').textContent=`0${++i} / ${n}`;if(n!==CI){el.style.gridColumn='';small.push(el)}});
+ if(small.length%2)small.at(-1).style.gridColumn='1 / -1';
+ $('svcCount').textContent=s.services.length===1?'One service, with one goal: new customers for your business.':`${words[s.services.length]} services that work alone or together, with one goal: new customers for your business.`;
+ $('intelligence').hidden=!on(CI);
+ $('svcPick').innerHTML=SERVICES.filter(x=>on(x.name)).map(x=>`<label style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(23,27,48,.2);font-size:15px"><input type="checkbox" name="service" value="${esc(x.name)}" style="accent-color:#1748F5"${picks.has(x.name)?' checked':''}>${esc(x.name)}${x.hint?` (${x.hint})`:''}</label>`).join('');
+ const W=D.work.filter(w=>w.state==='published').sort(newest),J=D.journal.filter(w=>w.state==='published').sort(newest);
+ $('workGrid').innerHTML=W.map(w=>`<a class="tile" href="#${w.id}"><div class="pic">${pic(w)}</div><div><span class="m">${kind(w)}</span><h3>${esc(w.title)}</h3><p>${esc(w.summary)}</p></div></a>`).join('');
+ $('jourGrid').innerHTML=J.map(w=>`<a class="tile jr" href="#${w.id}"><div><span class="m">${day(w.at)}</span><h3>${esc(w.title)}</h3><p>${esc(w.summary)}</p></div></a>`).join('');
+ for(const [id,L] of[['work',W],['journal',J]]){$(id).hidden=!L.length;document.querySelector(`#mainnav a[href="#${id}"]`).hidden=!L.length}
+}
+const back=(h,t)=>`<a class="bk" href="#${h}">Back to ${t}</a>`;
+const cta=(t,n)=>`<a class="go2" href="#contact"${n?` data-pick="${esc(n)}"`:''}>${t}</a>`;
+const LEGAL={
+ privacy:['Privacy',s=>`<h2>What the brief form collects</h2><p>Your name, email address and goal, plus your company, services, budget and timing if you choose to give them.</p><h2>What it is used for</h2><p>To read your brief, reply to you, and prepare a proposal if you ask for one.</p><h2>Who sees it</h2><p>People at ${esc(s.studio)} who handle enquiries.</p><h2>Your choices</h2><p>You can ask for a copy of your details, or ask us to correct or delete them${s.email?`, by emailing ${esc(s.email)}`:''}.</p><h2>Still to confirm before launch</h2><p>The legal name and address of the company, the lawful basis, how long enquiries are kept, the suppliers who store them and any transfer outside the UK.</p>`],
+ cookies:['Cookies',()=>`<h2>What this prototype stores</h2><p>It sets no advertising or analytics cookies. It keeps the demo's briefs, content and settings in this browser so that they are there when you return. Reset, in the bar at the top, puts the examples back.</p><p>The typefaces load from Google Fonts, so Google receives a request from your browser.</p><h2>Still to confirm before launch</h2><p>Which analytics tool will be used, if any, and how visitors give or refuse consent.</p>`],
+ terms:['Terms',s=>`<h2>Using this website</h2><p>The website describes the services of ${esc(s.studio)}. Sending a brief does not create a contract or commit either side to work together.</p><h2>Work shown here</h2><p>Every project is labelled as a client project or a concept study.</p><h2>Still to confirm before launch</h2><p>The legal name of the company, governing law, ownership of content and limits of liability.</p>`]};
+function pageFor(h){const s=D.settings;
+ const sv=SERVICES.find(x=>x.id===h);
+ if(sv){if(!s.services.includes(sv.name))return null;const W=D.work.filter(w=>w.state==='published'&&w.svc===sv.name).sort(newest).slice(0,3);
+  return[sv.name,`${back('services','services')}<h1 tabindex="-1">${esc(sv.name)}</h1><p class="lead">${esc(sv.lead)}</p><div class="pic">${art(sv.name)}</div>
+  <div class="two"><div><h2>What you get</h2><ul class="ck">${sv.get.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h2>When it fits</h2><p style="margin:0 0 24px">${esc(sv.fit)}</p>${cta(sv.name===CI?'Discuss growth':'Start a project',sv.name)}</div></div>
+  <h2>Questions</h2><div style="margin-bottom:56px">${sv.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+  ${W.length?`<h2>Related work</h2><div class="cols3">${W.map(w=>`<a class="tile" href="#${w.id}"><div class="pic">${pic(w)}</div><div><span class="m">${kind(w)}</span><h3>${esc(w.title)}</h3></div></a>`).join('')}</div>`:''}`]}
+ if(h==='about')return['The studio',`${back('studio','the homepage')}<h1 tabindex="-1">Creative work with a commercial goal.</h1><p class="lead">${esc(s.studio)} develops identities, creates experiences and connects businesses with opportunities.</p>
+  <div class="two"><div><h2>We create</h2><p>Identities, graphics, campaigns, imagery, websites and physical pieces that give a business a recognisable presence.</p></div><div><h2>We connect</h2><p>Market research, buyer identification and introductions that put that presence in front of the people likely to buy.</p></div></div>
+  <h2>What guides the work</h2><ul class="ck" style="margin-bottom:48px">${[['Continuous form','A design can change its shape and use without losing its character.'],['Material intelligence','Light, texture and transparency carry meaning, on a screen or in the hand.'],['Information as form','Information becomes something you can see and find your way around.'],['Environmental responsiveness','Where it helps, work responds to light, climate, movement and use.'],['Interconnected systems','Each piece belongs to a larger physical and digital whole.'],['Human experience','Perception, emotion and wellbeing come before complexity.']].map(([a,b])=>`<li><b>${a}.</b> ${b}</li>`).join('')}</ul>${cta('Start a project')}`];
+ const w=D.work.find(x=>x.id===h)||D.journal.find(x=>x.id===h);
+ if(w&&(w.state==='published'||preview===h)){const isW=D.work.includes(w),draft=w.state!=='published'?'<p class="note">Draft preview. Visitors cannot see this page yet.</p>':'';
+  return[w.title||'Untitled',`${isW?back('work','work'):back('journal','the journal')}${draft}<h1 tabindex="-1">${esc(w.title||'Untitled')}</h1><p class="lead">${esc(w.summary)}</p>${isW?`<div class="pic${w.img?' photo':''}">${pic(w)}</div>`:''}
+  <div class="txt"><p style="color:#4A5270">${isW?kind(w):esc([w.author,day(w.at)].filter(Boolean).join(' · '))}</p><p>${esc(w.body)}</p>${w.credits?`<p style="color:#4A5270">Credits: ${esc(w.credits)}</p>`:''}</div>${isW?cta('Start a project like this',w.svc):cta('Start a project')}`]}
+ if(LEGAL[h])return[LEGAL[h][0],`${back('top','the homepage')}<h1 tabindex="-1">${LEGAL[h][0]}</h1><p class="note">Draft for review. Have a qualified adviser check and complete this page before the site goes live.</p><div class="txt">${LEGAL[h][1](s)}</div>`];
+ return null}
+const PAGE=/^(service-|work-|journal-|about$|privacy$|cookies$|terms$)/;
+function measure(){const r=document.documentElement.style;r.setProperty('--demo',$('demobar').offsetHeight+'px');const h=document.querySelector('header').offsetHeight;if(h&&!nav.classList.contains('open'))r.setProperty('--head',h+'px')}
+function route(move=true){let h=decodeURIComponent(location.hash.slice(1));let p=pageFor(h);
+ if(!p&&PAGE.test(h)){const to=h.split('-')[0];h=to==='service'?'services':to==='work'||to==='journal'?to:'top';toastIfSite('That page is not available.')}
+ const was=$('home').hidden;$('home').hidden=!!p;$('page').hidden=!p;
+ document.title=(p?p[0]+' · ':'')+D.settings.studio;
+ if(p){$('page').innerHTML=p[1];if(move){scrollTo({top:0,behavior:'instant'});$('page').querySelector('h1').focus({preventScroll:true})}return}
+ $('page').innerHTML='';if(!move)return;measure();
+ const el=$(h);if(!h||h==='top'||!el||el.hidden||!$('home').contains(el))scrollTo({top:0,behavior:was?'instant':'auto'});
+ else el.scrollIntoView({behavior:was?'instant':'auto'})}
+const onAdmin=()=>document.body.classList.contains('on-admin');
+const toastIfSite=t=>{if(!onAdmin())toast(t)};
+function goto(h){if(location.hash.slice(1)===h)route();else location.hash=h}
+addEventListener('hashchange',()=>{if(onAdmin())view('site',false);route()});
+
+// Brief form: the unsent text survives a refresh in this tab
+const f=$('brief'),out=$('sent'),TEXT=['name','company','email','budget','timing','goal'];
+const picks=new Set(),kept=read(SS,KEY+'-brief');
+if(kept&&typeof kept==='object'){TEXT.forEach(n=>{if(typeof kept[n]==='string')f.elements[n].value=kept[n]});(Array.isArray(kept.picks)?kept.picks:[]).forEach(p=>picks.add(p))}
+const keep=()=>write(SS,KEY+'-brief',{...Object.fromEntries(TEXT.map(n=>[n,f.elements[n].value])),picks:[...picks]});
+const fieldErr=(n,t)=>{const el=f.elements[n];$('err-'+n).textContent=t;t?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid')};
+f.addEventListener('input',e=>{const el=e.target;if(el.name==='service')el.checked?picks.add(el.value):picks.delete(el.value);if($('err-'+el.name))fieldErr(el.name,'');out.style.display='none';keep()});
+f.addEventListener('submit',e=>{e.preventDefault();const v=n=>f.elements[n].value.trim();
+ const errs={name:v('name')?'':'Enter your name.',email:!v('email')?'Enter your email address so we can reply.':isMail(v('email'))?'':'Check the email address. It should look like name@company.com.',goal:v('goal')?'':'Tell us your goal in a sentence or two.'};
+ Object.entries(errs).forEach(([n,t])=>fieldErr(n,t));const bad=Object.keys(errs).find(n=>errs[n]);
+ if(bad){out.style.display='none';f.elements[bad].focus();return}
+ const say=t=>{out.style.display='block';out.textContent=t},s=D.settings,name=v('name');
+ const clear=()=>{f.reset();picks.clear();try{sessionStorage.removeItem(KEY+'-brief')}catch{}};
+ const again=D.enquiries.find(x=>x.email.toLowerCase()===v('email').toLowerCase()&&x.goal===v('goal')&&Date.now()-new Date(x.at)<6e5);
+ if(again){say(`We already have this brief. Your reference is ${again.ref}.`);clear();return}
+ const ref=newRef();
+ // Hidden field that only automated senders fill in
+ if(!f.elements.fn_extra.value){D.enquiries.unshift({ref,at:now(),name,company:v('company'),email:v('email'),services:SVC.filter(n=>picks.has(n)&&s.services.includes(n)),budget:v('budget'),timing:v('timing'),goal:v('goal'),status:'new',notes:'',owner:'',reply:'',log:[]});save();counts()}
+ say(`Thanks, ${name}. Your brief reference is ${ref}. ${s.autoReply?`We will email you a copy and reply within ${s.reply}. (In this demo, no email is sent.)`:`We will reply within ${s.reply}.`}`);clear()});
+
+/* ---------- Admin ---------- */
+const ui=read(SS,KEY+'-ui')||{};
+let tab=['enq','con','set'].includes(ui.tab)?ui.tab:'enq',filter=STATUS[ui.filter]?ui.filter:'all',open=ui.open||null,q='',sort='new',draft=ui.draft||null,ed=ui.ed&&ui.ed.item?ui.ed:null;
+const keepUi=()=>{const u={hash:location.hash,view:onAdmin()?'admin':'site',tab,filter,open,draft,ed};if(!write(SS,KEY+'-ui',u)&&ed)write(SS,KEY+'-ui',{...u,ed:null})};
+const me=()=>D.settings.team[0]?.name||'You';
+// Fit score out of 100, shown with its parts so the team can see why
+function score(e){const s=D.settings,p=[];
+ p.push(['Service fit',Math.min(35,e.services.filter(x=>s.services.includes(x)).length*15+(e.services.length?5:0)),35]);
+ p.push(['Budget',{'Under £5,000':6,'£5,000 to £15,000':14,'£15,000 to £50,000':20,'Over £50,000':20}[e.budget]||0,20]);
+ p.push(['Company given',e.company?15:0,15]);
+ const n=e.goal.trim().split(/\s+/).filter(Boolean).length;p.push(['Clear goal',n>=25?20:n>=12?14:n>=6?8:n?2:0,20]);
+ p.push(['Business email',!isMail(e.email)?0:/@(gmail|googlemail|yahoo|hotmail|outlook|live|icloud|me|aol|proton|protonmail)\./i.test(e.email)?4:10,10]);
+ return{total:p.reduce((a,x)=>a+x[1],0),parts:p}}
+const sc=n=>n>=D.settings.priority?'s-hi':n>=50?'s-mid':'s-lo';
+function counts(){const n=D.enquiries.filter(e=>e.status==='new').length;$('newN').textContent=n||'';$('dbN').textContent=n?`(${n})`:''}
+// Re-drawing replaces the buttons, so put keyboard focus back where it was
+function focusKey(){const a=document.activeElement;if(!a||!$('adMain').contains(a))return'';if(a.id)return'#'+a.id;const d=[...a.attributes].find(x=>x.name.startsWith('data-')&&x.name!=='data-sure');return d?`[${d.name}="${CSS.escape(d.value)}"]`:a.name?`[name="${a.name}"]`:'h1'}
+function render(to){const k=to||focusKey();counts();document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
+ $('adMain').innerHTML=tab==='enq'?enq():tab==='con'?con():sets();if(tab==='enq')list();keepUi();
+ if(k){let el=null;try{el=$('adMain').querySelector(k)}catch{}(el&&el.offsetParent?el:$('adMain').querySelector('.detail #det h2')||$('adMain').querySelector('h1')).focus({preventScroll:true})}}
+const found=()=>{const t=q.trim().toLowerCase(),L=D.enquiries.filter(e=>(filter==='all'||e.status===filter)&&(!t||[e.ref,e.name,e.company,e.email,e.goal,...e.services].join(' ').toLowerCase().includes(t)));return sort==='score'?L.sort((a,b)=>score(b).total-score(a).total):L.sort(newest)};
+function list(){const L=found();$('listBox').innerHTML=L.length?L.map(e=>{const r=score(e).total;return`<button type="button" class="row" data-open="${esc(e.ref)}" aria-current="${e.ref===open}"><span>${e.status==='new'?'<i class="new"></i>':''}<b>${esc(e.company||e.name)}</b></span><span style="display:flex;gap:6px;align-items:center"><span class="score ${sc(r)}"><span class="vh">Fit score </span>${r}</span><span class="pill p-${e.status}">${STATUS[e.status]}</span></span><span class="sub">${esc(e.name)} · ${esc(e.services.join(', ')||'No service chosen')} · ${when(e.at)}</span></button>`}).join(''):`<p class="empty">${D.enquiries.length&&(q||filter!=='all')?'No enquiries match. Clear the search or choose All.':'No enquiries yet. Send a brief from the website to see one arrive.'}</p>`}
+function enq(){const E=D.enquiries,s=D.settings,cur=E.find(e=>e.ref===open),n=k=>E.filter(e=>e.status===k).length;
+ const st=[['New',n('new')],['Priority, still open',E.filter(e=>isOpen(e)&&score(e).total>=s.priority).length],['Proposal',n('proposal')],['Won',n('won')]];
+ return`<div class="ad-head"><div><h1 tabindex="-1">Enquiries</h1><p>Briefs from the website. Priority means a fit score of ${s.priority} or more.</p></div><button type="button" class="ab q" data-csv>Copy list as CSV</button></div>
+ <div class="stats">${st.map(([a,c])=>`<div class="stat"><strong>${c}</strong><span>${a}</span></div>`).join('')}</div>
+ <div class="split ${cur?'detail':''}"><div class="lst">
+ <div class="tools"><input type="search" id="qTx" value="${esc(q)}" placeholder="Search enquiries" aria-label="Search enquiries"><select id="sortBy" aria-label="Sort"><option value="new"${sort==='new'?' selected':''}>Newest first</option><option value="score"${sort==='score'?' selected':''}>Best fit first</option></select></div>
+ <div class="chips" role="group" aria-label="Stage">${[['all','All'],...Object.entries(STATUS)].map(([k,t])=>`<button type="button" data-filter="${k}" aria-pressed="${filter===k}">${t} ${k==='all'?E.length:n(k)}</button>`).join('')}</div>
+ <div class="list" id="listBox"></div></div>
+ <div id="det">${cur?detail(cur):'<div class="card empty">Choose an enquiry to see the brief, its fit score and a reply.</div>'}</div></div>`}
+const template=e=>{const m={name:e.name.replace(/^Example: /,'').split(' ')[0],ref:e.ref,you:me(),studio:D.settings.studio};return D.settings.replyText.replace(/\{(name|ref|you|studio)\}/g,(_,k)=>m[k])};
+const mailto=(e,t)=>`mailto:${encodeURIComponent(e.email)}?subject=${encodeURIComponent('Your brief '+e.ref)}&body=${encodeURIComponent(t)}`;
+function detail(e){const r=score(e),s=D.settings,t=e.reply||template(e),nx=NEXT[e.status];
+ return`<div class="card">
+ <button type="button" class="ab q back" data-close>Back to enquiries</button>
+ <div style="display:flex;justify-content:space-between;gap:12px;align-items:start;margin-top:6px"><div><h2 tabindex="-1">${esc(e.company||e.name)}</h2><p style="margin:4px 0 0;color:#4A5270">${esc(e.ref)} · ${when(e.at)}</p></div><span class="pill p-${e.status}">${STATUS[e.status]}</span></div>
+ <div class="grid2" style="margin-top:16px"><label class="fld">Stage<select id="stageBy">${Object.entries(STATUS).map(([k,n])=>`<option value="${k}"${k===e.status?' selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="fld">Owner<select id="ownBy"><option value="">Nobody yet</option>${s.team.map(m=>`<option value="${esc(m.email)}"${m.email===e.owner?' selected':''}>${esc(m.name)}</option>`).join('')}</select></label></div>
+ <div class="acts"><button type="button" class="ab ${isOpen(e)?'go':'q'}" data-st="${nx[0]}">${nx[1]}</button></div>
+ <dl class="dl"><dt>Name</dt><dd>${esc(e.name)}</dd><dt>Email</dt><dd>${esc(e.email)}</dd><dt>Services</dt><dd>${esc(e.services.join(', ')||'None chosen')}</dd><dt>Budget</dt><dd>${esc(e.budget||'Not given')}</dd><dt>Timing</dt><dd>${esc(e.timing||'Not given')}</dd><dt>Source</dt><dd>Website brief form</dd></dl>
+ <div class="goal" style="overflow-wrap:anywhere">${esc(e.goal)}</div>
+ <h3 style="margin:18px 0 0;font-size:16px">Fit score ${r.total} of 100 ${r.total>=s.priority?'<span class="pill p-reviewed">Priority</span>':''}</h3>
+ <div class="bars">${r.parts.map(([n,v,m])=>`<div class="bar"><span>${n}</span><span>${v} of ${m}</span><i aria-hidden="true"><s style="width:${Math.round(v/m*100)}%"></s></i></div>`).join('')}</div>
+ <label class="fld" style="margin-top:22px;font-size:16px;font-weight:600">Reply<textarea id="replyTx" rows="8">${esc(t)}</textarea></label>
+ <div class="acts"><button type="button" class="ab go" data-send>${e.log.some(l=>/^Reply sent/.test(l.t))?'Send again':'Send reply'}</button><a class="ab q" id="mailTo" href="${esc(mailto(e,t))}">Open in email app</a><button type="button" class="ab q" data-copy>Copy</button></div>
+ <label class="fld" style="margin-top:22px;font-size:16px;font-weight:600">Team notes <small>Saved as you type. Only your team sees these.</small><textarea id="notesTx" rows="3">${esc(e.notes)}</textarea></label>
+ ${e.log.length?`<h3 style="margin:22px 0 0;font-size:16px">History</h3><ul class="log">${e.log.slice().reverse().map(l=>`<li>${when(l.at)}: ${esc(l.t)}</li>`).join('')}</ul>`:''}
+ <div class="acts"><button type="button" class="ab q" data-delenq data-ask="Delete for good?">Delete enquiry</button></div>
+ </div>`}
+
+// Content: work and journal
+const BLANK={work:()=>({id:'',title:'',kind:'concept',svc:SVC[0],summary:'',body:'',credits:'',img:'',alt:'',ok:false,state:'draft',at:''}),journal:()=>({id:'',title:'',summary:'',body:'',author:me(),state:'draft',at:''})};
+function con(){const box=(type,title,add)=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px"><h2>${title}</h2><button type="button" class="ab q" data-new="${type}">${add}</button></div><div class="list">${D[type].length?D[type].slice().sort(newest).map(w=>`<button type="button" class="row" data-edit="${w.id}" aria-current="${ed?.item.id===w.id}"><b>${esc(w.title||'Untitled')}</b><span class="pill p-${w.state}">${w.state==='published'?'Published':'Draft'}</span><span class="sub">${type==='work'?kind(w):esc(w.summary||'No summary')}</span></button>`).join(''):'<p class="empty">Nothing here yet. This section stays hidden on the website until something is published.</p>'}</div></div>`;
+ return`<div class="ad-head"><div><h1 tabindex="-1">Content</h1><p>The projects and articles on the website. Drafts stay hidden until you publish them.</p></div></div>
+ <div class="split ${ed?'detail':''}"><div class="lst">${box('work','Work','Add project')}<div style="height:16px"></div>${box('journal','Journal','Add article')}</div>
+ <div id="det">${ed?editor():'<div class="card empty">Choose something to edit, or add a new one.</div>'}</div></div>`}
+function editor(){const w=ed.item,W=ed.type==='work';return`<form id="conForm" class="card" novalidate style="display:grid;gap:14px"><button type="button" class="ab q back" data-closeed style="justify-self:start">Back to content</button>
+ <h2 tabindex="-1">${w.id?'Edit':'New'} ${W?'project':'article'}</h2>
+ <label class="fld">Title<input name="title" value="${esc(w.title)}" maxlength="120"></label>
+ ${W?`<div class="grid2"><label class="fld">Type<select name="kind"><option value="concept"${w.kind==='concept'?' selected':''}>Concept study</option><option value="client"${w.kind==='client'?' selected':''}>Client project</option></select></label><label class="fld">Service<select name="svc">${SVC.map(n=>`<option${n===w.svc?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>`:`<label class="fld">Author<input name="author" value="${esc(w.author)}"></label>`}
+ <label class="fld">Summary <small>One sentence, shown on the homepage</small><input name="summary" value="${esc(w.summary)}" maxlength="200"></label>
+ <label class="fld">${W?'About the project':'Article'}<textarea name="body" rows="9">${esc(w.body)}</textarea></label>
+ ${W?`<label class="fld">Credits (optional)<input name="credits" value="${esc(w.credits)}"></label>
+ <label class="fld">Image <small>JPEG, PNG or WebP. Without one, the service artwork is used.</small><input type="file" id="imgIn" accept="image/jpeg,image/png,image/webp" style="padding:10px 12px"></label>
+ ${w.img?`<img class="thumb" src="${esc(w.img)}" alt=""><button type="button" class="ab q" data-noimg style="justify-self:start">Remove image</button><label class="fld">Describe the image <small>Read aloud to people who cannot see it</small><input name="alt" value="${esc(w.alt)}"></label>`:''}
+ <label class="tog"><input type="checkbox" name="ok"${w.ok?' checked':''}>The client has agreed to this being shown (needed for client projects)</label>`:''}
+ <p class="bad" id="conErr" role="alert"></p>
+ <div class="acts" style="margin:0"><button type="submit" class="ab go">${w.state==='published'?'Save changes':'Publish'}</button><button type="button" class="ab" data-draft>${w.state==='published'?'Unpublish':'Save draft'}</button>${w.id?`<button type="button" class="ab q" data-preview>Preview</button><button type="button" class="ab q" data-delcon data-ask="Delete for good?">Delete</button>`:''}</div></form>`}
+function readEd(){const F=$('conForm');if(!F||!ed)return;[...F.elements].forEach(x=>{if(x.name)ed.item[x.name]=x.type==='checkbox'?x.checked:x.value})}
+function saveItem(state){readEd();const w=ed.item,L=D[ed.type],fail=(t,n)=>{$('conErr').textContent=t;$('conForm').elements[n]?.focus();return false};
+ w.title=w.title.trim();if(!w.title)return fail('Enter a title.','title');
+ if(state==='published'){if(!w.summary.trim())return fail('Add a one-sentence summary before publishing.','summary');if(!w.body.trim())return fail('Add some text before publishing.','body');
+  if(ed.type==='work'){if(w.kind==='client'&&!w.ok)return fail('Confirm that the client has agreed before publishing.','ok');if(w.img&&!w.alt.trim())return fail('Describe the image before publishing.','alt')}}
+ if(!w.id){const b=ed.type+'-'+(w.title.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'item');let id=b,i=2;while([...D.work,...D.journal].some(x=>x.id===id))id=b+'-'+i++;w.id=id;w.at=now()}
+ if(state==='published'&&w.state!=='published')w.at=now();
+ const was=clone(L);w.state=state;const i=L.findIndex(x=>x.id===w.id);i<0?L.push(clone(w)):L[i]=clone(w);
+ if(!save()&&w.img){D[ed.type]=was;save();return fail('There is no room left to store this image. Use a smaller one, or remove another.','title')}
+ applySite();return true}
+function loadImage(file){if(!/^image\/(jpeg|png|webp)$/.test(file.type)){$('conErr').textContent='Choose a JPEG, PNG or WebP image.';return}
+ const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,im.width*k);c.height=Math.max(1,im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);if(!ed)return;readEd();ed.item.img=c.toDataURL('image/jpeg',.82);render('[name=alt]')};
+ im.onerror=()=>{URL.revokeObjectURL(url);if($('conErr'))$('conErr').textContent='That image could not be opened.'};im.src=url}
+
+// Settings: edits are held in "draft" until saved, so moving around does not lose them
+function sets(){const s={...D.settings,...(draft||{})};return`<div class="ad-head"><div><h1 tabindex="-1">Settings</h1><p>Changes show on the website as soon as you save.</p></div></div>
+ <form id="setForm" class="sets" novalidate>
+ <div class="card"><h2>Studio details</h2>
+  <label class="fld">Studio name<input name="studio" value="${esc(s.studio)}" required></label>
+  <div class="grid2"><label class="fld">Contact email<input name="email" type="email" value="${esc(s.email)}" required></label><label class="fld">City<input name="city" value="${esc(s.city)}"></label></div>
+  <label class="fld">Reply time <small>Shown on the website, for example 2 working days</small><input name="reply" value="${esc(s.reply)}"></label>
+ </div>
+ <div class="card"><h2>Services on the website</h2><p style="margin:0;color:#4A5270">Turned-off services disappear from the homepage and the brief form.</p>
+  ${SVC.map(x=>`<label class="tog"><input type="checkbox" name="svc" value="${esc(x)}" ${s.services.includes(x)?'checked':''}>${esc(x)}</label>`).join('')}
+ </div>
+ <div class="card"><h2>Handling enquiries</h2>
+  <label class="tog"><input type="checkbox" name="autoReply" ${s.autoReply?'checked':''}>Email each visitor a copy of their brief</label>
+  <label class="fld">Send new enquiry alerts to<input name="notify" type="email" value="${esc(s.notify)}"></label>
+  <label class="fld">Priority from a fit score of<input name="priority" type="number" min="0" max="100" value="${esc(s.priority)}"></label>
+  <label class="fld">Reply template <small>Use {name}, {ref}, {you} and {studio}</small><textarea name="replyText" rows="7">${esc(s.replyText)}</textarea></label>
+ </div>
+ <div class="card"><h2>Team</h2><p style="margin:0;color:#4A5270">People who can sign in to this admin. Team changes save straight away.</p>
+  <div class="team">${D.settings.team.map((m,i)=>`<div class="tm"><b>${esc(m.name)}</b><span style="justify-self:end">${esc(m.role)}</span><span style="overflow-wrap:anywhere">${esc(m.email)}</span>${i?`<button type="button" class="ab q" style="justify-self:end" data-rm="${i}" data-ask="Remove?" aria-label="Remove ${esc(m.name)}">Remove</button>`:'<span></span>'}</div>`).join('')}</div>
+  <div class="grid2"><label class="fld">Name<input id="tmN"></label><label class="fld">Email<input id="tmE" type="email"></label></div>
+  <label class="fld">Role<select id="tmR"><option>Admin</option><option>Member</option></select></label>
+  <button type="button" class="ab q" data-add style="justify-self:start">Add person</button>
+ </div>
+ <div style="grid-column:1/-1;display:grid;gap:10px"><p class="bad" id="setErr" role="alert"></p><p class="warn" id="unsaved" ${draft?'':'hidden'}>You have unsaved changes.</p><div class="acts" style="margin:0"><button type="submit" class="ab go">Save settings</button><button type="button" class="ab q" data-undo>Discard changes</button><button type="button" class="ab q" data-view="site">See the website</button></div></div>
+ </form>`}
+const readSet=()=>{const F=$('setForm'),v=n=>F.elements[n].value;return{studio:v('studio'),email:v('email'),city:v('city'),reply:v('reply'),services:[...F.querySelectorAll('input[name=svc]:checked')].map(x=>x.value),autoReply:F.elements.autoReply.checked,notify:v('notify'),priority:v('priority'),replyText:v('replyText')}};
+
+/* ---------- Events ---------- */
+function view(v,go=true){const a=v==='admin';document.body.classList.toggle('on-admin',a);document.body.classList.toggle('on-site',!a);document.querySelectorAll('#demobar [data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
+ if(a){document.title='Admin · '+D.settings.studio;render()}else{applySite();measure();if(go)route(false);keepUi()}if(go)scrollTo({top:0,behavior:'instant'})}
+function setStage(e,k){if(e.status===k)return;e.status=k;e.log.push({at:now(),t:`Moved to ${STATUS[k]} by ${me()}`});save();render();toast(`${e.company||e.name}: ${STATUS[k]}.`)}
+// Destructive buttons ask once more before acting
+function sure(b){if(b.dataset.sure)return true;const t=b.textContent;b.dataset.sure='1';b.textContent=b.dataset.ask;const l=b.getAttribute('aria-label');b.removeAttribute('aria-label');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t;if(l)b.setAttribute('aria-label',l)}},4000);return false}
+const copy=(t,ok,no)=>{const p=navigator.clipboard?.writeText(t);p?p.then(()=>toast(ok),()=>toast(no)):toast(no)};
+const cell=x=>{x=String(x??'');if(/^\s*[=+\-@]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('#site a[href^="#"]');
+ if(a){if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.button)return;ev.preventDefault();if(a.dataset.pick){picks.add(a.dataset.pick);applySite();keep()}closeMenu();goto(a.getAttribute('href').slice(1));return}
+ const t=ev.target.closest('button');if(!t)return;const d=t.dataset,has=n=>t.hasAttribute('data-'+n),e=D.enquiries.find(x=>x.ref===open);
+ if(t.id==='reset'){if(!sure(t))return;D=makeDefault();save();open=null;filter='all';q='';draft=null;ed=null;picks.clear();f.reset();out.style.display='none';['name','email','goal'].forEach(n=>fieldErr(n,''));try{sessionStorage.removeItem(KEY+'-brief')}catch{}applySite();counts();onAdmin()?render():route(false);keepUi();delete t.dataset.sure;t.textContent='Reset';toast('Demo reset.')}
+ else if(d.view)view(d.view);
+ else if(d.tab){tab=d.tab;render();scrollTo({top:0,behavior:'instant'})}
+ else if(d.filter){filter=d.filter;render()}
+ else if(d.open){open=d.open;render(innerWidth<=900?'#det h2':'');if(innerWidth<=900)scrollTo({top:0,behavior:'instant'})}
+ else if(has('close')){const r=open;open=null;render(`[data-open="${CSS.escape(r)}"]`)}
+ else if(d.st&&e)setStage(e,d.st);
+ else if(has('send')&&e){const x=$('replyTx').value.trim();if(!x){toast('Write a reply first.');$('replyTx').focus();return}e.reply=$('replyTx').value;if(e.status==='new'||e.status==='reviewed')e.status='contacted';e.log.push({at:now(),t:`Reply sent to ${e.email} (demo, not emailed)`});save();render();toast(`In this demo nothing is emailed. Live, this reply goes to ${e.email}.`)}
+ else if(has('copy'))copy($('replyTx').value,'Reply copied.','Select the reply and copy it.');
+ else if(has('csv')){const L=found();copy([['Reference','Received','Name','Company','Email','Services','Budget','Timing','Goal','Stage','Owner','Fit score'],...L.map(x=>[x.ref,x.at,x.name,x.company,x.email,x.services.join('; '),x.budget,x.timing,x.goal,STATUS[x.status],D.settings.team.find(m=>m.email===x.owner)?.name||'',score(x).total])].map(r=>r.map(cell).join(',')).join('\r\n'),`${L.length} ${L.length===1?'enquiry':'enquiries'} copied. Paste into a spreadsheet.`,'This browser did not allow copying.')}
+ else if(has('delenq')&&e){if(!sure(t))return;D.enquiries=D.enquiries.filter(x=>x!==e);open=null;save();render('h1');toast('Enquiry deleted.')}
+ else if(d.new){ed={type:d.new,item:BLANK[d.new]()};render('[name=title]')}
+ else if(d.edit){const type=D.work.some(x=>x.id===d.edit)?'work':'journal';ed={type,item:clone(D[type].find(x=>x.id===d.edit))};render('#det h2')}
+ else if(has('closeed')){ed=null;render('h1')}
+ else if(has('draft')){const pub=ed.item.state==='published';if(saveItem('draft')){render('#det h2');toast(pub?'Unpublished. Visitors no longer see it.':'Draft saved.')}}
+ else if(has('noimg')){readEd();ed.item.img='';ed.item.alt='';render('#imgIn')}
+ else if(has('preview')){if(!saveItem(ed.item.state))return;preview=ed.item.id;view('site');goto(preview)}
+ else if(has('delcon')){if(!sure(t))return;D[ed.type]=D[ed.type].filter(x=>x.id!==ed.item.id);ed=null;save();applySite();render('h1');toast('Deleted.')}
+ else if(has('undo')){draft=null;render('h1');toast('Changes discarded.')}
+ else if(d.rm){if(!sure(t))return;const m=D.settings.team.splice(+d.rm,1)[0];D.enquiries.forEach(x=>{if(x.owner===m.email)x.owner=''});save();render('#tmN');toast(`${m.name} removed.`)}
+ else if(has('add')){const n=$('tmN').value.trim(),m=$('tmE').value.trim();if(!n||!isMail(m)){toast('Enter a name and a valid email address.');(n?$('tmE'):$('tmN')).focus();return}if(D.settings.team.some(x=>x.email.toLowerCase()===m.toLowerCase())){toast('That email address is already on the team.');return}D.settings.team.push({name:n,email:m,role:$('tmR').value});save();render('#tmN');toast(`${n} added. Live, they get a sign-in email.`)}
+});
+document.addEventListener('input',ev=>{const t=ev.target,e=D.enquiries.find(x=>x.ref===open);
+ if(t.id==='qTx'){q=t.value;list()}
+ else if(t.id==='replyTx'&&e){e.reply=t.value;$('mailTo').href=mailto(e,t.value);save()}
+ else if(t.id==='notesTx'&&e){e.notes=t.value;save()}
+ else if(t.form?.id==='setForm'&&t.name){draft=readSet();$('unsaved').hidden=false;keepUi()}
+ else if(t.form?.id==='conForm'&&t.name){readEd();keepUi()}});
+document.addEventListener('change',ev=>{const t=ev.target,e=D.enquiries.find(x=>x.ref===open);
+ if(t.id==='sortBy'){sort=t.value;list()}
+ else if(t.id==='stageBy'&&e)setStage(e,t.value);
+ else if(t.id==='ownBy'&&e){e.owner=t.value;const m=D.settings.team.find(x=>x.email===t.value);e.log.push({at:now(),t:m?`Assigned to ${m.name}`:'Owner removed'});save();render()}
+ else if(t.id==='imgIn'&&t.files[0])loadImage(t.files[0])});
+document.addEventListener('submit',ev=>{
+ if(ev.target.id==='conForm'){ev.preventDefault();const was=ed.item.state;if(saveItem('published')){render('#det h2');toast(was==='published'?'Saved. The website is updated.':'Published on the website.')}return}
+ if(ev.target.id!=='setForm')return;ev.preventDefault();const F=ev.target,n=readSet();for(const k of['studio','email','city','reply','notify'])n[k]=n[k].trim();
+ const fail=(t,k)=>{F.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('setErr').textContent=t;const el=F.querySelector(`[name=${k}]`);el.setAttribute('aria-invalid','true');el.focus()};
+ if(!n.studio)return fail('Enter a studio name.','studio');if(!isMail(n.email))return fail('Enter a valid contact email.','email');if(n.notify&&!isMail(n.notify))return fail('Enter a valid email for alerts, or leave it empty.','notify');
+ if(!n.services.length)return fail('Keep at least one service on the website.','svc');
+ const p=+n.priority;if(String(n.priority).trim()===''||!(p>=0&&p<=100))return fail('Enter a fit score from 0 to 100.','priority');
+ Object.assign(D.settings,n,{priority:Math.round(p),reply:n.reply||'2 working days'});draft=null;save();applySite();render();toast('Settings saved. The website is updated.')});
+const mb=document.querySelector('.menu'),nav=$('mainnav');
+const menu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')},closeMenu=()=>menu(false);
+mb.addEventListener('click',()=>menu(!nav.classList.contains('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();mb.focus()}});
+// Keep two open tabs in step
+addEventListener('storage',e=>{if(e.key!==KEY)return;D=normalise(read(LS,KEY));applySite();counts();if(onAdmin()&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))render()});
+addEventListener('resize',measure);document.fonts?.ready.then(measure);
+
+document.body.classList.add('on-site');applySite();counts();measure();
+if(ui.view==='admin'&&ui.hash===location.hash)view('admin');else route(!!location.hash);
+})();
+</script>
+
+</body>
+</html>

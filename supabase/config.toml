@@ -1,0 +1,19 @@
+project_id = "future-nostalgia"
+[functions.ask]
+verify_jwt = true
+[functions.send-email]
+verify_jwt = true
+[functions.publish-site]
+verify_jwt = true
+# The public website calls these two. They check every request themselves.
+[functions.enquiry]
+verify_jwt = false
+[functions.site-content]
+verify_jwt = false
+# These three are called by other systems and check their own secret.
+[functions.inbound-mail]
+verify_jwt = false
+[functions.ingest-sheet]
+verify_jwt = false
+[functions.run-agents]
+verify_jwt = false
